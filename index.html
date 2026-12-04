@@ -1,0 +1,1619 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Сербия агентство · Пульт проекта</title>
+<style>
+:root{
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#F6F2EC; --surface:#FFFFFF; --sunk:#ECE5DA; --ink:#1E1915; --muted:#6B6056; --line:#DDD3C5;
+  --leaf:#2E6B50; --leaf-soft:#DCECE3; --ochre:#B86B2B; --ochre-soft:#F7E5D4; --lagoon:#247482; --lagoon-soft:#D6ECEF;
+  --spot:#221A14; --spot-ink:#F8EFE2; --accent:#E6A15C;
+  --danger:#B04131; --danger-soft:#F8DDD8; --violet:#5F4FD1; --violet-soft:#EAE6FA;
+  --s1:#2A78D6; --s2:#E36734; --s3:#2E8B63; --s4:#8A5AD6;
+  --shadow:0 1px 2px rgba(30,25,21,.06),0 8px 24px rgba(30,25,21,.06);
+  --f-display:"Unbounded","Onest",system-ui,sans-serif;
+  --f-body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12100E; --surface:#1B1815; --sunk:#151210; --ink:#EFE9E1; --muted:#A2968A; --line:#2E2822;
+    --leaf:#73BF98; --leaf-soft:#1B3327; --ochre:#E39B59; --ochre-soft:#3B2918; --lagoon:#5EB9C7; --lagoon-soft:#163138;
+    --spot:#0C0907; --spot-ink:#F7ECDD; --accent:#F0AF68;
+    --danger:#EA8978; --danger-soft:#3E1E19; --violet:#978BF0; --violet-soft:#272047;
+    --s1:#4590EC; --s2:#EB7847; --s3:#4BB384; --s4:#A67BF0;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12100E; --surface:#1B1815; --sunk:#151210; --ink:#EFE9E1; --muted:#A2968A; --line:#2E2822;
+  --leaf:#73BF98; --leaf-soft:#1B3327; --ochre:#E39B59; --ochre-soft:#3B2918; --lagoon:#5EB9C7; --lagoon-soft:#163138;
+  --spot:#0C0907; --spot-ink:#F7ECDD; --accent:#F0AF68;
+  --danger:#EA8978; --danger-soft:#3E1E19; --violet:#978BF0; --violet-soft:#272047;
+  --s1:#4590EC; --s2:#EB7847; --s3:#4BB384; --s4:#A67BF0;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--lagoon)}
+:focus-visible{outline:2px solid var(--lagoon);outline-offset:2px;border-radius:6px}
+
+/* шапка */
+.top{position:relative;overflow:hidden;background:var(--ochre);color:var(--spot)}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.top-in{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 16px;
+  padding-block:24px 20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1340px;margin:0 auto}
+.brand{background:rgba(255,250,242,.93);border-radius:14px;padding:12px 18px 14px;box-shadow:0 6px 30px rgba(29,22,16,.22)}
+.brand .word{font:700 clamp(26px,4.5vw,40px)/1 var(--f-display);letter-spacing:-.02em;color:#1E1915;display:flex;align-items:center;gap:10px}
+.brand .logo{display:block;height:clamp(28px,4.6vw,44px);width:auto;color:#1E1915}
+.brand .sub{margin-top:6px;font:500 11.5px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:#5D4C3B}
+.top-right{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.count{background:var(--spot);color:var(--spot-ink);border-radius:14px;padding:11px 17px;display:flex;gap:13px;align-items:center}
+.count b{font:700 32px/1 var(--f-display);font-variant-numeric:tabular-nums;color:var(--accent)}
+.count span{font-size:12.5px;line-height:1.3}
+.top-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tbtn{border:1px solid rgba(255,255,255,.22);background:rgba(22,16,12,.76);color:#F8EFE2;backdrop-filter:blur(6px);
+  border-radius:999px;padding:6px 11px;font-size:12px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.tbtn:hover{background:rgba(22,16,12,.92)}
+.tbtn[aria-pressed="true"]{background:#F8EFE2;color:#1E1915;border-color:#F8EFE2}
+
+/* каркас */
+.shell{max-width:1340px;margin:0 auto;display:grid;grid-template-columns:248px minmax(0,1fr);gap:28px;
+  padding-block:24px 68px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;display:flex;flex-direction:column;gap:2px}
+.navgroup{font:500 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--g,var(--muted));padding:14px 10px 6px;display:flex;align-items:center;gap:8px}
+.navgroup::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--g,var(--muted));flex:none}
+nav.side a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:9px;color:var(--ink);text-decoration:none;border-left:3px solid color-mix(in srgb,var(--g,var(--line)) 45%,transparent);font-size:14.5px}
+nav.side a:hover{background:color-mix(in srgb,var(--g,var(--sunk)) 12%,transparent)}
+nav.side a[aria-current="page"]{background:var(--spot);color:var(--spot-ink);border-left-color:var(--g,var(--ochre))}
+nav.side a[aria-current="page"] .n{color:var(--accent)}
+.n{font:500 12px var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+main{min-width:0}
+
+/* заголовок раздела */
+.head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 20px;margin-bottom:6px}
+h1{font:500 clamp(22px,3vw,30px)/1.15 var(--f-display);margin:0;text-wrap:balance}
+.eyebrow{font:500 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ochre);margin-bottom:10px}
+.intro{max-width:74ch;color:var(--muted);margin:10px 0 0}
+.intro p{margin:0 0 8px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 15px;cursor:pointer;font-weight:500;font-size:14px;line-height:1.2;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--spot);border-color:var(--spot);color:var(--spot-ink)}
+.btn.primary:hover{opacity:.9}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--muted);padding:6px 10px}
+.btn.ghost:hover{color:var(--ink);background:var(--sunk)}
+.btn.danger{color:var(--danger);border-color:var(--danger-soft)}
+.btn.sm{min-height:24px;padding:3px 9px;font-size:12px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* фильтры */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 14px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip[aria-pressed="true"] .n{color:var(--bg);opacity:.75}
+.search{flex:1 1 200px;max-width:320px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:14px}
+
+/* группы и карточки */
+.group{margin-top:26px}
+.group h2{font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;display:flex;gap:10px;align-items:center}
+.group h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:start}
+.item.nodate{grid-template-columns:minmax(0,1fr) auto}
+.date{font:500 12px/1.2 var(--f-mono);color:var(--muted);min-width:52px;padding-top:3px;font-variant-numeric:tabular-nums}
+.date b{display:block;font:500 18px/1 var(--f-display);color:var(--ink)}
+.date.late b{color:var(--danger)}
+.it-title{font-weight:600;line-height:1.35}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font:500 11px/1 var(--f-mono);padding:4px 8px;border-radius:6px;background:var(--sunk);color:var(--muted);text-decoration:none}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.pill{border:0;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap}
+.pill[disabled]{cursor:default}
+.t0{background:var(--sunk);color:var(--muted)} .t1{background:var(--lagoon-soft);color:var(--lagoon)} .t2{background:var(--ochre-soft);color:var(--ochre)} .t3{background:var(--leaf-soft);color:var(--leaf)} .t4{background:var(--danger-soft);color:var(--danger)}
+.row-btns{display:flex;gap:2px}
+.body{grid-column:1/-1;color:var(--ink);margin-top:6px;overflow-wrap:anywhere}
+.item:not(.nodate) .body{grid-column:2/-1}
+.body p{margin:0 0 8px} .body ul{margin:0 0 8px;padding-left:20px} .body li{margin:2px 0}
+.body h4{font:600 13px/1.3 var(--f-body);margin:12px 0 4px;color:var(--ochre)}
+.body.clamp{max-height:7.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent)}
+.more{grid-column:1/-1;justify-self:start;background:none;border:0;color:var(--lagoon);cursor:pointer;padding:2px 0;font-size:13px}
+.item:not(.nodate) .more{grid-column:2/-1}
+
+/* таблицы и контент-план */
+.tbl{overflow-x:auto;margin:4px 0 12px;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
+.tbl table{border-collapse:collapse;width:100%;font-size:12.5px;line-height:1.45}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:7px 9px;border-bottom:1px solid var(--line);min-width:96px;max-width:280px}
+.tbl th{background:var(--sunk);font-weight:600;position:sticky;top:0}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child,.tbl th:first-child{font-weight:600;min-width:130px}
+.plan th,.plan td{max-width:none;vertical-align:middle}
+.plan th{white-space:nowrap}
+.plan td:first-child,.plan th:first-child{min-width:78px}
+.pd-date{white-space:nowrap} .pd-date b{font-family:var(--f-display);font-size:14px} .pd-date small{display:block;color:var(--muted);font-weight:400;font-size:11px}
+.pd-topic{min-width:190px!important;font-weight:600}
+.pd-com{min-width:190px!important;color:var(--muted)}
+.plan tr.we td{background:color-mix(in srgb,var(--sunk) 60%,transparent)}
+.plan tr.today td{background:var(--ochre-soft)}
+.plan tr.open td{border-top:2px solid var(--ochre)}
+.plan tr.emptyday td{padding-top:4px;padding-bottom:4px}
+.chipv{font:500 12px/1.3 var(--f-body);border:1px solid transparent;border-radius:999px;padding:4px 8px;background:var(--sunk);color:var(--ink);max-width:155px;white-space:nowrap}
+select.chipv{cursor:pointer;min-height:28px}
+.chipv.fa,.chipv.pd{background:var(--danger-soft)} .chipv.fb,.chipv.pb,.chipv.s1{background:var(--lagoon-soft)}
+.chipv.fc,.chipv.pa,.chipv.s3{background:var(--leaf-soft)} .chipv.fd,.chipv.pc,.chipv.s2{background:var(--ochre-soft)}
+.chipv.pe{background:var(--violet-soft)}
+.linkish{all:unset;cursor:pointer;font-weight:600} .linkish:hover,.linkish:focus-visible{text-decoration:underline}
+.muted{color:var(--muted)}
+
+/* метрики и калькуляторы */
+.calc-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 10px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.scen-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.scen-bar .lab{font:500 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.sbtn{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:500;cursor:pointer;color:var(--ink)}
+.sbtn:hover{border-color:var(--muted)}
+.sbtn[aria-pressed="true"]{background:var(--spot);border-color:var(--spot);color:var(--spot-ink)}
+.sync-toggle{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink);cursor:pointer;user-select:none;padding:4px 10px;border-radius:999px;background:var(--sunk)}
+.sync-toggle input{accent-color:var(--violet);width:15px;height:15px;cursor:pointer}
+.ctabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.ctab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;color:var(--muted);transition:background .15s,border-color .15s}
+.ctab:hover{border-color:var(--muted);color:var(--ink)}
+.ctab[aria-selected="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.mgrid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mgrid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.kpi b{display:block;font:600 clamp(18px,2.1vw,24px)/1.12 var(--f-display);font-variant-numeric:tabular-nums;margin:5px 0 4px}
+.kpi small{color:var(--muted);font-size:12.5px;line-height:1.35;display:block}
+.kpi .lab{font:500 10.5px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpi.main{background:var(--violet-soft);border-color:transparent}
+.kpi.good{background:var(--leaf-soft);border-color:transparent}
+.kpi.warn{background:var(--ochre-soft);border-color:transparent}
+.kpi.bad{background:var(--danger-soft);border-color:transparent}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0;min-width:0}
+.panel h2{font:500 16px/1.3 var(--f-display);margin:0 0 4px}
+.panel > .hint{display:block;margin:0 0 12px}
+.params{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px 14px}
+.params label{font:500 10.5px/1.25 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+.minp{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:8px 10px;font-variant-numeric:tabular-nums;min-width:0}
+.minp:focus{border-color:var(--violet)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;cursor:pointer;font-weight:500;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.seg button[aria-pressed="true"]{background:var(--spot);color:var(--spot-ink);border-color:var(--spot)}
+.seg .minp{width:84px;min-width:84px;flex:0 0 84px}
+.params .pwide{grid-column:span 2}
+@media (max-width:560px){.params .pwide{grid-column:span 1}}
+.funnel{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
+.fstep{flex:1 1 130px;background:var(--violet-soft);border-radius:12px;padding:12px 14px;min-width:0}
+.fstep b{display:block;font:600 20px/1.15 var(--f-display);font-variant-numeric:tabular-nums}
+.fstep small{display:block;color:var(--ink);font-weight:500;font-size:13px}
+.fstep .ideal{font:500 11.5px/1.3 var(--f-mono);color:var(--muted);margin-top:6px}
+.farrow{align-self:center;font:500 11.5px/1.3 var(--f-mono);color:var(--muted);text-align:center;min-width:52px}
+.farrow::before{content:"→";display:block;font-size:17px;color:var(--violet)}
+.formula{font:500 12.5px/1.6 var(--f-mono);color:var(--muted);background:var(--sunk);border-radius:10px;padding:11px 13px;margin-top:12px;overflow-wrap:anywhere}
+.formula b{color:var(--ink);font-weight:600}
+.mrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;margin:14px 0}
+.mrow .panel{margin:0}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font:500 11px var(--f-body);fill:var(--muted)}
+.chart .dl{font-weight:600;fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.prog{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden;min-width:64px;margin-bottom:3px}
+.prog i{display:block;height:100%;border-radius:3px}
+.st-ok{color:var(--leaf);font-weight:600} .st-mid{color:var(--ochre);font-weight:600} .st-low{color:var(--danger);font-weight:600}
+.tier{font:500 11px/1.4 var(--f-mono);padding:2px 8px;border-radius:999px;white-space:nowrap;display:inline-block}
+.tier.key{background:var(--violet-soft);color:var(--ink)} .tier.support{background:var(--sunk);color:var(--ink)} .tier.vanity{border:1px dashed var(--line);color:var(--muted)}
+.mtable td{vertical-align:top} .mtable td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.mtable .minp{width:104px;padding:6px 8px}
+.mcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.mcols .panel{margin:0}
+.mcols ul{margin:6px 0 0;padding-left:18px} .mcols li{margin:4px 0}
+.mix-tbl input.minp{width:88px;padding:5px 7px;font-size:13px}
+.badge{display:inline-block;font:500 11px/1.3 var(--f-mono);padding:3px 8px;border-radius:999px;margin-top:4px}
+.badge.ok{background:var(--leaf-soft);color:var(--leaf)}
+.badge.mid{background:var(--ochre-soft);color:var(--ochre)}
+.badge.low{background:var(--danger-soft);color:var(--danger)}
+#vtip{position:fixed;z-index:60;pointer-events:none;background:var(--spot);color:var(--spot-ink);font-size:12.5px;line-height:1.4;padding:7px 10px;border-radius:8px;max-width:280px;box-shadow:var(--shadow)}
+
+/* обзор */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;margin-top:20px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;transition:border-color .15s}
+.tile:hover{border-color:var(--muted)}
+.tile b{font:500 26px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.tile small{color:var(--muted);font-size:12.5px}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;margin-top:8px}
+.passport{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pp{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:12px;padding:11px 16px;border-top:1px solid var(--line)}
+.pp:first-child{border-top:0}
+.pp dt{font:500 11.5px/1.5 var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pp dd{margin:0;overflow-wrap:anywhere}
+.pp dd p{margin:0 0 4px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+
+.empty{border:1px dashed var(--line);border-radius:12px;padding:24px 20px;color:var(--muted);text-align:left;background:color-mix(in srgb,var(--surface) 50%,transparent)}
+.empty strong{display:block;color:var(--ink);margin-bottom:4px}
+.banner{border-radius:10px;padding:10px 14px;background:var(--ochre-soft);color:var(--ink);font-size:13.5px;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+
+/* модалка */
+dialog{border:0;border-radius:16px;padding:0;width:min(640px,calc(100vw - 32px));background:var(--surface);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(14,16,14,.55)}
+.dlg{padding:22px 22px 18px;display:flex;flex-direction:column;gap:14px;max-height:calc(100dvh - 40px);overflow:auto}
+.dlg h3{font:500 18px/1.2 var(--f-display);margin:0}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f.wide{grid-column:1/-1}
+.f label{font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.f input,.f select,.f textarea{border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:9px 11px;font-size:15px;width:100%}
+.f textarea{min-height:150px;resize:vertical;line-height:1.5}
+.dlg-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding-top:4px}
+.dlg-foot .r{display:flex;gap:8px;margin-left:auto}
+.hint{font-size:12.5px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--spot);color:var(--spot-ink);padding:10px 16px;border-radius:999px;font-size:14px;z-index:50;box-shadow:var(--shadow)}
+
+@media (max-width:960px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:12px}
+  nav.side{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;flex-direction:row;overflow-x:auto;background:var(--bg);padding-block:8px;margin-inline:-4px;scrollbar-width:none}
+  .navgroup{display:none}
+  nav.side a{flex:0 0 auto;border:1px solid var(--line);border-left:1px solid var(--line);border-bottom:3px solid color-mix(in srgb,var(--g,var(--line)) 60%,transparent);border-radius:999px;padding:6px 12px;font-size:13.5px}
+  nav.side a[aria-current="page"]{border-bottom-color:var(--g,var(--ochre))}
+  .mgrid,.mgrid.c3{grid-template-columns:1fr 1fr!important}
+  .mrow,.mcols,.cols{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (max-width:560px){
+  .fgrid,.mgrid.c2{grid-template-columns:1fr!important}
+  .pp{grid-template-columns:minmax(0,1fr) auto}
+  .pp dt{grid-column:1/-1}
+  .item{grid-template-columns:minmax(0,1fr) auto}
+  .item .date{grid-column:1/-1;display:flex;gap:6px;align-items:baseline}
+  .date b{display:inline;font-size:15px}
+  .item:not(.nodate) .body,.item:not(.nodate) .more{grid-column:1/-1}
+}
+@media print{
+  body{background:#fff;color:#111}
+  .top-tools,nav.side,.quick,.actions,.toolbar,.ctabs,.calc-controls,.row-btns,.more,.banner,#toast,#vtip{display:none!important}
+  .shell{display:block;padding:10px 0}
+  .panel,.item,.kpi,.passport{break-inside:avoid;box-shadow:none;border-color:#ccc}
+  .body.clamp{max-height:none;-webkit-mask-image:none}
+  .top{background:#eee!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+:root{--f-display:"Segoe UI",system-ui,sans-serif;--f-body:"Segoe UI",system-ui,sans-serif}
+:root[data-theme="light"],:root:not([data-theme]){--lagoon:#246857;--ochre:#856339}
+.top-in{align-items:center;padding-block:22px}
+.brand{background:none;box-shadow:none;padding:0;max-width:100%}
+.brand .word{color:#fbf8ef;line-height:1.13;font-size:clamp(23px,4vw,36px)}
+.brand .sub{color:#e5ebe0;line-height:1.4;letter-spacing:.07em}
+.tbtn{background:rgba(13,37,29,.55)}
+.shell{grid-template-columns:215px minmax(0,1fr);gap:30px}
+.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tiles .tile{min-width:0}
+.banner{margin-bottom:20px}
+.cols.shared-overview{grid-template-columns:minmax(0,1fr);max-width:760px}
+.card-answer{border-left:3px solid var(--leaf);background:var(--leaf-soft);border-radius:8px;padding:10px 12px}
+.card-answer strong{font-size:13px}
+.card-edit{font-size:12px;padding:4px 8px}
+nav.side{max-height:calc(100vh - 32px);overflow-y:auto;scrollbar-width:thin}
+@media(max-width:959px){.shell{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.brand .word,.brand .sub{color:#111}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="top-in">
+    <div class="brand">
+      <div class="word" id="brandWord">Сербия агентство</div>
+      <div class="sub" id="brandSub">Пульт управления бизнесом</div>
+    </div>
+    <div class="top-right">
+      <div class="top-tools" id="topTools">
+        <button type="button" class="tbtn" id="btnRole" aria-pressed="true" title="Переключить редактирование и просмотр">👥 Команда</button>
+        <button type="button" class="tbtn" id="btnTheme" title="Светлая / тёмная тема">◐ Тема</button>
+        <button type="button" class="tbtn" id="btnPrint" title="Печать или сохранение в PDF">🖨 PDF</button>
+        <button type="button" class="tbtn" id="btnImport" title="Загрузить снимок JSON">↑ JSON</button>
+        <button type="button" class="tbtn" id="btnExport" title="Скачать текущий снимок JSON">↓ JSON</button>
+        <button type="button" class="tbtn" id="btnReset" title="Сбросить локальные изменения к исходным данным">↺ Сброс</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+      <div class="count" id="countBox" hidden><b id="countN">—</b><span id="countT">до запуска</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="side" id="nav" aria-label="Разделы проекта"></nav>
+  <main id="view" aria-live="polite"></main>
+</div>
+
+<dialog id="dlg"><form class="dlg" id="form" novalidate></form></dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script type="application/json" id="snapshot">{"generatedAt": "2026-12-04T08:57:07+03:00", "config": {"revision": 3, "brandName": "Сербия агентство", "pageTitle": "Сербия агентство · Пульт проекта", "headerPattern": "topo", "headerGrad": ["#274b40", "#102e28"], "currency": "€", "metrics": {"unitLabel": "проектов в месяц", "unitTitle": "Предел мощности команды, проектов в месяц", "seatPresets": [1, 2, 3], "formatMix": [["Кейсы", 0.45, 0, ""], ["Разбор процесса", 0.35, 0, ""], ["Партнёрства", 0.2, 0, ""]], "defaults": {"seats": 3, "days": 22, "load": 67, "share": 50, "r2p": 3, "r2l": 0.15, "l2v": 15, "real": 100, "pop": 29402, "young": 25, "catShare": 10, "capture": 2, "aov": 2500, "margin": 55, "repeatYr": 1, "mktBudget": 600, "fixedCost": 1800, "cpl": 50, "ueCr": 15, "revGoal": 5000, "revAov": 2500, "revRepeatShare": 0, "revFreq": 1, "revCtr": 2, "revCrLead": 5, "revCrSale": 15, "smmSubs": 0, "smmReach": 0, "smmViews": 0, "smmLikes": 0, "smmComm": 0, "smmShares": 0, "smmSaves": 0, "smmClicks": 0, "smmLeads": 0, "smmSpend": 0, "smmInvites": 0, "smmRefCr": 0, "ch1Name": "Instagram / Meta", "ch1Bud": 300, "ch1Cpm": 6, "ch1Cpl": 45, "ch1Cr": 12, "ch2Name": "Поиск", "ch2Bud": 200, "ch2Cpm": 10, "ch2Cpl": 60, "ch2Cr": 20, "ch3Name": "Контент", "ch3Bud": 100, "ch3Cpm": 5, "ch3Cpl": 50, "ch3Cr": 15, "ch4Name": "Партнёрские размещения", "ch4Bud": 0, "ch4Cpm": 5, "ch4Cpl": 50, "ch4Cr": 15, "slaLeads": 12, "slaNow": 90, "slaTarget": 30, "slaLossPct": 10, "slaCr": 15, "slaAov": 2500}, "kpis": [{"k": "leads", "name": "Квалифицированные заявки", "tier": "key", "mode": "mult", "base": "leads", "mult": 1, "why": "Нужны дата или период, формат, география и понятный диапазон бюджета."}, {"k": "contracts", "name": "Договоры из соцсетей", "tier": "key", "mode": "mult", "base": "visits", "mult": 1, "why": "Считать подписанные договоры, привязанные к заявке этого источника."}, {"k": "cac", "name": "CAC платного канала", "tier": "key", "mode": "metric", "metric": "cac", "unit": "€", "why": "Сравнить с затратами на привлечение одного клиента по факту."}, {"k": "response", "name": "Медианное время первого ответа", "tier": "support", "mode": "threshold", "fixed": "≤ 30 мин", "unit": "мин", "op": "<=", "target": 30, "why": "Стартовая цель для рабочего времени. Собирать из CRM или журнала обращений."}, {"k": "reach", "name": "Охват контента за период", "tier": "support", "mode": "mult", "base": "reach", "mult": 1, "why": "Поясняет, насколько широким был вход в воронку."}], "notes": ["Все коммерческие значения — пример для обсуждения. Факт заполняется после появления данных.", "Считать гонорар агентства отдельно от расходов, которые несёт клиент. Для CAC учитывать только фактические расходы выбранного канала.", "Сравнивать обращения и продажи по одной когорте: у события может быть длинный цикл согласования."]}, "contentFormats": ["Reels", "Карусель", "Telegram", "Статья"], "sections": ["overview", "tasks", "contract", "assets", "brief", "hypotheses", "strategy", "knowledge", "brandbook", "audience", "jtbd", "cjm", "gap", "plan", "content", "pr", "events", "reviews", "metrics", "calls", "team"], "sectionOverrides": {"contract": {"label": "Договор и роли"}, "brief": {"label": "Бриф проекта"}, "strategy": {"label": "Решения по запуску"}, "knowledge": {"label": "Кейсы ALLALTAI"}, "team": {"label": "Заметки команды", "nav": "Команда"}, "brandbook": {"label": "Бренд и позиционирование"}, "audience": {"label": "Аудитория"}, "jtbd": {"label": "Задачи клиента · JTBD"}, "cjm": {"label": "Путь клиента · CJM"}, "gap": {"label": "Конкуренты и отличия"}, "plan": {"label": "Контент-план"}, "content": {"label": "Сценарии публикаций"}, "pr": {"label": "PR и партнёры"}, "reviews": {"label": "Отзывы и обратная связь"}, "metrics": {"label": "Метрики и сценарии"}, "calls": {"label": "Созвоны и расшифровки", "nav": "Команда"}, "hypotheses": {"label": "Гипотезы и проверки"}}, "slug": "twiglles-serbia-agency-pult", "readonly": false, "teamMembers": ["Руководитель проекта", "Продюсер", "Редактор", "Дизайнер", "Менеджер партнёрств"], "bannerText": "Рабочий пульт Twiglles. Правки сохраняются в этом браузере. Для передачи используйте экспорт JSON."}, "pages": {"project": {"subtitle": "Twiglles · рабочий пульт проекта", "slogan": "Запуск ивент-агентства в Сербии"}, "overview": {"intro": "Сравниваем два свадебных формата и отдельное корпоративное предложение. В гипотезах — способы проверки и пороги принятия решений."}, "brief": {"intro": "Вопросы сгруппированы по решениям запуска. Контекст подсказывает, что именно выяснить. Открывайте карточки и вписывайте ответы в отдельное поле. Начните с целей, географии, аудитории и пакетов."}, "hypotheses": {"intro": "P1 — проверяем до решения о первом предложении или пилоте. P2 — после первого сигнала спроса. В каждой карточке есть основание, проверка и порог для решения. Пороги — рабочие условия эксперимента."}, "metrics": {"params": {}, "facts": {}, "period": ""}}, "items": [{"id": "brief-v3-1", "section": "brief", "group": "01 · Цели и запуск", "title": "Какой результат к концу первых 30 дней считается успешным?", "body": "Один главный результат: согласованный оффер, квалифицированные обращения, первый договор или запуск публичных материалов.", "status": "Спросить", "order": 101}, {"id": "brief-v3-2", "section": "brief", "group": "01 · Цели и запуск", "title": "Какой результат нужен через 90 дней?", "body": "Укажите число договоров, валовую прибыль или другой критерий. Зафиксируйте период и способ подсчёта.", "status": "Спросить", "order": 102}, {"id": "brief-v3-3", "section": "brief", "group": "01 · Цели и запуск", "title": "Какой продукт можно продавать первым?", "body": "Свадьба-уикенд, камерная свадьба, корпоратив, частный праздник или организация отдельно от декора.", "status": "Спросить", "order": 103}, {"id": "brief-v3-4", "section": "brief", "group": "01 · Цели и запуск", "title": "Какие проекты пока не берём?", "body": "Опишите ограничения по размеру, географии, срокам, формату и бюджету.", "status": "Спросить", "order": 104}, {"id": "brief-v3-5", "section": "brief", "group": "01 · Цели и запуск", "title": "Что уже обещано клиентам и партнёрам?", "body": "Зафиксируйте договорённости, ответственных и сроки, если они подтверждены.", "status": "Спросить", "order": 105}, {"id": "brief-v3-6", "section": "brief", "group": "01 · Цели и запуск", "title": "Что должно быть готово к первому публичному показу?", "body": "Имя, предложение, портфолио, форма заявки, языки, договор и подтверждённая операционная готовность.", "status": "Спросить", "order": 106}, {"id": "brief-v3-7", "section": "brief", "group": "01 · Цели и запуск", "title": "Как принимаем решение продолжить, изменить или остановить пилот?", "body": "Укажите пороги по качеству спроса, количеству запросов и доступной мощности.", "status": "Спросить", "order": 107}, {"id": "brief-v3-8", "section": "brief", "group": "02 · География, сезон и языки", "title": "Какую территорию команда обслуживает с первого дня?", "body": "Сравните старт в Белграде с отдельным тестом Нови-Сада и выездных форматов. Укажите допустимое время в пути.", "status": "Спросить", "order": 108}, {"id": "brief-v3-9", "section": "brief", "group": "02 · География, сезон и языки", "title": "Какие площадки можно показать в первом предложении?", "body": "Для каждой укажите тип события, вместимость, доступные даты и контакт по партнёрству.", "status": "Спросить", "order": 109}, {"id": "brief-v3-10", "section": "brief", "group": "02 · География, сезон и языки", "title": "Какие месяцы и дни недели подходят для первого теста?", "body": "Проверьте сезон, доступность команды и диапазон свободных слотов с площадками.", "status": "Спросить", "order": 110}, {"id": "brief-v3-11", "section": "brief", "group": "02 · География, сезон и языки", "title": "На каком языке клиенты будут искать и покупать?", "body": "Раздельно язык первой заявки, брифа, сметы, сайта и процесса на площадке.", "status": "Спросить", "order": 111}, {"id": "brief-v3-12", "section": "brief", "group": "02 · География, сезон и языки", "title": "Какие языки нужны гостям?", "body": "Отдельно гайд, ведущий, перевод, навигация, телефон координатора и коммуникация при изменениях.", "status": "Спросить", "order": 112}, {"id": "brief-v3-13", "section": "brief", "group": "02 · География, сезон и языки", "title": "Кто отвечает за транслитерацию имени и редактуру материалов?", "body": "Укажите, кто проверит сербский, английский и русский в конкретном канале.", "status": "Спросить", "order": 113}, {"id": "brief-v3-14", "section": "brief", "group": "03 · Аудитория и спрос", "title": "Кто обычно запускает поиск организатора?", "body": "Партнёры, один из пары, родители, HR, маркетолог, секретарь, площадка.", "status": "Спросить", "order": 114}, {"id": "brief-v3-15", "section": "brief", "group": "03 · Аудитория и спрос", "title": "Кто принимает решение и кто оплачивает?", "body": "Проверьте, где это разные люди и какие документы или аргументы нужны каждому.", "status": "Спросить", "order": 115}, {"id": "brief-v3-16", "section": "brief", "group": "03 · Аудитория и спрос", "title": "Вспомните последнее событие, которое клиент организовывал сам. Что было сложно?", "body": "Записывайте его реальные шаги и затраты времени. Уточните, какую часть работы передал бы подрядчику.", "status": "Спросить", "order": 116}, {"id": "brief-v3-17", "section": "brief", "group": "03 · Аудитория и спрос", "title": "Какие альтернативы клиент уже открывал или обсуждал?", "body": "Самостоятельная сборка, пакет отеля, организатор, декоратор, местное DMC.", "status": "Спросить", "order": 117}, {"id": "brief-v3-18", "section": "brief", "group": "03 · Аудитория и спрос", "title": "Что для пары важнее — многодневная программа или уверенность в исполнении?", "body": "Покажите два одинаково оформленных предложения и поменяйте их порядок между интервью.", "status": "Спросить", "order": 118}, {"id": "brief-v3-19", "section": "brief", "group": "03 · Аудитория и спрос", "title": "Какие проекты срочные и сколько времени есть на сравнение?", "body": "Фиксируйте фактическую дату, этап поиска и событие, которое заставило начать подготовку.", "status": "Спросить", "order": 119}, {"id": "brief-v3-20", "section": "brief", "group": "03 · Аудитория и спрос", "title": "Что делает заявку квалифицированной?", "body": "Дата или период, формат, примерное число гостей, география, бюджет и сторона, которая может принять решение.", "status": "Спросить", "order": 120}, {"id": "brief-v3-21", "section": "brief", "group": "03 · Аудитория и спрос", "title": "Почему клиент мог бы отказаться после сметы?", "body": "Уточните прошлые примеры: неясный состав, цена, доверие, языки, скорость, неудобная площадка.", "status": "Спросить", "order": 121}, {"id": "brief-v3-22", "section": "brief", "group": "04 · Услуги, пакеты и границы", "title": "Что обязательно входит в организацию свадьбы-уикенда?", "body": "Зафиксируйте состав от брифа до координации и отдельные условия второго дня.", "status": "Спросить", "order": 122}, {"id": "brief-v3-23", "section": "brief", "group": "04 · Услуги, пакеты и границы", "title": "Как выглядит минимальный продаваемый камерный формат?", "body": "Сколько площадок, дней, итераций, монтажных часов и точек коммуникации.", "status": "Спросить", "order": 123}, {"id": "brief-v3-24", "section": "brief", "group": "04 · Услуги, пакеты и границы", "title": "Можно ли купить концепцию или декор отдельно?", "body": "Опишите критерии таких заявок, ответственного на площадке и влияние на маржу.", "status": "Спросить", "order": 124}, {"id": "brief-v3-25", "section": "brief", "group": "04 · Услуги, пакеты и границы", "title": "Что отличает корпоративный пилот от полной программы?", "body": "Укажите участников, длительность, результат для бизнеса и кому нужен отчёт.", "status": "Спросить", "order": 125}, {"id": "brief-v3-26", "section": "brief", "group": "04 · Услуги, пакеты и границы", "title": "Как визуализация согласуется до монтажа?", "body": "Уточните формат эскиза, срок, число итераций и условия изменения после утверждения.", "status": "Спросить", "order": 126}, {"id": "brief-v3-27", "section": "brief", "group": "04 · Услуги, пакеты и границы", "title": "Что считается дополнительным объёмом работ?", "body": "Например, вторая площадка, дополнительный язык гайда, новые логистические точки, срочные изменения.", "status": "Спросить", "order": 127}, {"id": "brief-v3-28", "section": "brief", "group": "04 · Услуги, пакеты и границы", "title": "Что остаётся в зоне ответственности площадки или поставщика?", "body": "Проясните бронирование, меню, лицензии, практические вопросы безопасности, монтаж и уборку.", "status": "Спросить", "order": 128}, {"id": "brief-v3-29", "section": "brief", "group": "04 · Услуги, пакеты и границы", "title": "В каком виде клиент получает финальные материалы?", "body": "Смета, визуализация, тайминг, материалы для гостей и условия доступа после события.", "status": "Спросить", "order": 129}, {"id": "brief-v3-30", "section": "brief", "group": "05 · Нейминг и бренд", "title": "Какую первую мысль должно вызвать название?", "body": "Сравните свободу выбора, комфорт и уверенность в исполнении. Уточните главное обещание.", "status": "Спросить", "order": 130}, {"id": "brief-v3-31", "section": "brief", "group": "05 · Нейминг и бренд", "title": "Какие слова, ассоциации и звучание исключаем?", "body": "Запишите точные ассоциации и примеры произношения. Не ограничивайтесь субъективным нравится или нет.", "status": "Спросить", "order": 131}, {"id": "brief-v3-32", "section": "brief", "group": "05 · Нейминг и бренд", "title": "Нужна ли связь названия с ALLALTAI?", "body": "Сравните самостоятельное имя и вариант с подписью о команде. Уточните полномочия на использование бренда.", "status": "Спросить", "order": 132}, {"id": "brief-v3-33", "section": "brief", "group": "05 · Нейминг и бренд", "title": "Как название должно читаться в сербской латинице и английском?", "body": "Попросите прочитать вслух и записать на слух. Отдельно проверить русскую транслитерацию.", "status": "Спросить", "order": 133}, {"id": "brief-v3-34", "section": "brief", "group": "05 · Нейминг и бренд", "title": "Что из визуальных предпочтений обязательно сохранить?", "body": "Отделите предпочтения по цвету, фактуре и интонации от референсов, которые можно менять.", "status": "Спросить", "order": 134}, {"id": "brief-v3-35", "section": "brief", "group": "05 · Нейминг и бренд", "title": "Какие бренды и референсы понравились и почему?", "body": "Для каждого укажите конкретный элемент: организация информации, интонация, оформление, гостевой сервис.", "status": "Спросить", "order": 135}, {"id": "brief-v3-36", "section": "brief", "group": "05 · Нейминг и бренд", "title": "Кто утверждает имя и что входит в проверку?", "body": "Проверить понятность, произношение, занятость домена и аккаунтов. Правовую проверку согласовать с ответственным специалистом.", "status": "Спросить", "order": 136}, {"id": "brief-v3-37", "section": "brief", "group": "06 · Гостевой путь и сервис", "title": "Как проходит первая консультация?", "body": "Определите входные вопросы, длительность, кто участвует и когда отправляется резюме.", "status": "Спросить", "order": 137}, {"id": "brief-v3-38", "section": "brief", "group": "06 · Гостевой путь и сервис", "title": "Когда клиент видит бюджетный диапазон?", "body": "Уточните порядок сметы, подтверждения ориентиров и фиксации допущений.", "status": "Спросить", "order": 138}, {"id": "brief-v3-39", "section": "brief", "group": "06 · Гостевой путь и сервис", "title": "Что передаём каждому гостю до поездки?", "body": "Маршрут, проживание, язык, дресс-код, доступность, время и контакт на случай изменений.", "status": "Спросить", "order": 139}, {"id": "brief-v3-40", "section": "brief", "group": "06 · Гостевой путь и сервис", "title": "Как подхватываем транспорт, расселение и питание?", "body": "Укажите, кому принадлежат списки, кто обновляет изменения и как подтверждается выполнение.", "status": "Спросить", "order": 140}, {"id": "brief-v3-41", "section": "brief", "group": "06 · Гостевой путь и сервис", "title": "Кто принимает решение о запуске плана Б?", "body": "Зафиксируйте критерии, время принятия решения, каналы связи и ответственность команды.", "status": "Спросить", "order": 141}, {"id": "brief-v3-42", "section": "brief", "group": "06 · Гостевой путь и сервис", "title": "Какие требования к доступности и питанию нужно выяснить?", "body": "Укажите способ сбора требований без публикации личной информации.", "status": "Спросить", "order": 142}, {"id": "brief-v3-43", "section": "brief", "group": "06 · Гостевой путь и сервис", "title": "Что делаем в течение недели после события?", "body": "Разбор, итоговая смета, сбор обратной связи, согласование материалов и следующий контакт.", "status": "Спросить", "order": 143}, {"id": "brief-v3-44", "section": "brief", "group": "07 · Площадки, подрядчики и ресурсы", "title": "Кто ключевые поставщики на первый пилот?", "body": "Площадка, кейтеринг, свет и звук, декор, координаторы, фото и видео, трансферы.", "status": "Спросить", "order": 144}, {"id": "brief-v3-45", "section": "brief", "group": "07 · Площадки, подрядчики и ресурсы", "title": "Какие условия зафиксированы у каждой площадки?", "body": "Даты, вход и разгрузка, время монтажа, шум, резервный зал, внешний подрядчик и предоплата.", "status": "Спросить", "order": 145}, {"id": "brief-v3-46", "section": "brief", "group": "07 · Площадки, подрядчики и ресурсы", "title": "Кто резервный подрядчик по критичным услугам?", "body": "Укажите возможность замены, срок реагирования и ограничения по стоимости.", "status": "Спросить", "order": 146}, {"id": "brief-v3-47", "section": "brief", "group": "07 · Площадки, подрядчики и ресурсы", "title": "Какие процессы можно перенести из ALLALTAI сразу?", "body": "Например, структура брифа, визуализация, руминг, тайминги и правила передачи площадки.", "status": "Спросить", "order": 147}, {"id": "brief-v3-48", "section": "brief", "group": "07 · Площадки, подрядчики и ресурсы", "title": "Какие процессы требуют локальной адаптации?", "body": "Языки, сметы, договор, локальная сеть, график площадки и ожидания гостя.", "status": "Спросить", "order": 148}, {"id": "brief-v3-49", "section": "brief", "group": "07 · Площадки, подрядчики и ресурсы", "title": "Сколько проектов команда может вести параллельно?", "body": "Отдельно этап подготовки, производство, день события и постпроект. Привяжите к числу координаторов.", "status": "Спросить", "order": 149}, {"id": "brief-v3-50", "section": "brief", "group": "07 · Площадки, подрядчики и ресурсы", "title": "Как проверяем готовность площадки к событию?", "body": "Согласуйте чек-лист осмотра, дату совместного прогона и критерии эскалации.", "status": "Спросить", "order": 150}, {"id": "brief-v3-51", "section": "brief", "group": "08 · Экономика, договоры и риски", "title": "Какой минимальный гонорар нужен на каждый формат?", "body": "Рассчитать через часы, прямые затраты команды, резерв на изменения и целевую маржу.", "status": "Спросить", "order": 151}, {"id": "brief-v3-52", "section": "brief", "group": "08 · Экономика, договоры и риски", "title": "Какие суммы агентство выставляет клиенту напрямую?", "body": "Разнести собственный гонорар, транзитный бюджет поставщиков, необязательные услуги и резерв.", "status": "Спросить", "order": 152}, {"id": "brief-v3-53", "section": "brief", "group": "08 · Экономика, договоры и риски", "title": "Какие расходы фиксированные и какие переменные?", "body": "Отдельно команда, привлечение, локальные выезды, визуализация и работа в день события.", "status": "Спросить", "order": 153}, {"id": "brief-v3-54", "section": "brief", "group": "08 · Экономика, договоры и риски", "title": "Какой бюджет разрешён для проверки спроса?", "body": "Зафиксируйте предел затрат, канал, длительность и критерии остановки пилота.", "status": "Спросить", "order": 154}, {"id": "brief-v3-55", "section": "brief", "group": "08 · Экономика, договоры и риски", "title": "Какие интервалы цены от подрядчиков уже подтверждены?", "body": "Привязать запрос к конкретному формату, числу гостей, периоду и условиям оплаты.", "status": "Спросить", "order": 155}, {"id": "brief-v3-56", "section": "brief", "group": "08 · Экономика, договоры и риски", "title": "Как устроены платежи, переносы и изменения объёма?", "body": "Уточнить владельца решения и порядок согласования с договорным специалистом.", "status": "Спросить", "order": 156}, {"id": "brief-v3-57", "section": "brief", "group": "08 · Экономика, договоры и риски", "title": "Какие вопросы нужно передать местному бухгалтеру или юристу?", "body": "Договорная сторона, налоги, документы от подрядчиков, требования площадки и обработка данных гостей.", "status": "Спросить", "order": 157}, {"id": "brief-v3-58", "section": "brief", "group": "08 · Экономика, договоры и риски", "title": "Какой риск может остановить старт?", "body": "Перечислите критические отсутствующие роли, ресурсы и разрешения. Назначьте владельца проверки.", "status": "Спросить", "order": 158}, {"id": "brief-v3-59", "section": "brief", "group": "09 · Кейсы, права и редактура", "title": "Какие кейсы лучше всего подтверждают обещание?", "body": "Выберите отдельно концепцию, логистику, сервис и работу со сбоем. Для каждого нужен конкретный эпизод.", "status": "Спросить", "order": 159}, {"id": "brief-v3-60", "section": "brief", "group": "09 · Кейсы, права и редактура", "title": "Как подписывать географию и роль команды в кейсе?", "body": "Фиксировать место реализации и реальные роли без приписывания работы других подрядчиков.", "status": "Спросить", "order": 160}, {"id": "brief-v3-61", "section": "brief", "group": "09 · Кейсы, права и редактура", "title": "Какие кадры разрешено использовать на сайте и в рекламе?", "body": "Для каждого кадра согласовать автора, канал, охват и допустимые форматы. Вести реестр согласований.", "status": "Спросить", "order": 161}, {"id": "brief-v3-62", "section": "brief", "group": "09 · Кейсы, права и редактура", "title": "Какие кейсы ограничены соглашениями или частным характером события?", "body": "Уточнить, какие элементы допустимы даже в закрытом показе. Хранить исходники отдельно.", "status": "Спросить", "order": 162}, {"id": "brief-v3-63", "section": "brief", "group": "09 · Кейсы, права и редактура", "title": "Что делать с кейсами, у которых расходятся даты или названия?", "body": "Сверить с владельцем проекта и исходной документацией, затем обновить карточку.", "status": "Спросить", "order": 163}, {"id": "brief-v3-64", "section": "brief", "group": "09 · Кейсы, права и редактура", "title": "Какие отзывы можно показать и с каким согласием?", "body": "Запросить источник, точную цитату или утверждённый пересказ и разрешение.", "status": "Спросить", "order": 164}, {"id": "brief-v3-65", "section": "brief", "group": "10 · Продажи, партнёрства и продвижение", "title": "Откуда вероятнее всего придут первые квалифицированные лиды?", "body": "Сформулируйте отдельно партнёрские рекомендации, органический контент, поиск и B2B-контакты.", "status": "Спросить", "order": 165}, {"id": "brief-v3-66", "section": "brief", "group": "10 · Продажи, партнёрства и продвижение", "title": "Какая одна задача должна решаться первой страницей?", "body": "Например, получить бриф или созвон. Установите измеримый переход и единое действие.", "status": "Спросить", "order": 166}, {"id": "brief-v3-67", "section": "brief", "group": "10 · Продажи, партнёрства и продвижение", "title": "Какие метки обязательны для каждого обращения?", "body": "Источник, кампания, оффер, язык, формат, время ответа и результат обработки.", "status": "Спросить", "order": 167}, {"id": "brief-v3-68", "section": "brief", "group": "10 · Продажи, партнёрства и продвижение", "title": "Как быстро отвечаем и что считаем рабочим временем?", "body": "Раздельно автоматическое подтверждение и первый содержательный ответ.", "status": "Спросить", "order": 168}, {"id": "brief-v3-69", "section": "brief", "group": "10 · Продажи, партнёрства и продвижение", "title": "Как фиксируем причину потерянной сделки?", "body": "Выберите минимальный список и открытый комментарий. Обсуждать причины без персональных данных.", "status": "Спросить", "order": 169}, {"id": "brief-v3-70", "section": "brief", "group": "10 · Продажи, партнёрства и продвижение", "title": "Что получает площадка как партнёр?", "body": "Клиент, управление гостевым потоком, подбор решения или согласованный совместный материал.", "status": "Спросить", "order": 170}, {"id": "brief-v3-71", "section": "brief", "group": "10 · Продажи, партнёрства и продвижение", "title": "Какие материалы можем выпустить до первого местного кейса?", "body": "Кейс существующей команды, демонстрация процесса и образец гостевого гайда с корректным происхождением.", "status": "Спросить", "order": 171}, {"id": "brief-v3-72", "section": "brief", "group": "10 · Продажи, партнёрства и продвижение", "title": "Как сравнить два предложения на одном канале?", "body": "Одинаковые формат, бюджет, география и язык. Сравнить качество обращений и переходы к смете.", "status": "Спросить", "order": 172}, {"id": "brief-v3-73", "section": "brief", "group": "11 · Метрики и контроль решений", "title": "Где хранится единый реестр заявок и решений?", "body": "Определите ответственного и доступ. Проверьте, что источник, дата и исход доступны для разбора.", "status": "Спросить", "order": 173}, {"id": "brief-v3-74", "section": "brief", "group": "11 · Метрики и контроль решений", "title": "Как измеряем конверсию с учётом длины цикла сделки?", "body": "Сравниваем заявки и договоры одной когорты. Укажите окно измерения и дату создания лида.", "status": "Спросить", "order": 174}, {"id": "brief-v3-75", "section": "brief", "group": "11 · Метрики и контроль решений", "title": "Какие показатели ведём еженедельно?", "body": "Квалифицированные заявки, проведённые брифы, сметы, подписанные договоры, время ответа и валовая прибыль.", "status": "Спросить", "order": 175}, {"id": "brief-v3-76", "section": "brief", "group": "11 · Метрики и контроль решений", "title": "Какие допущения пересчитываем первыми?", "body": "Приоритет: гонорар, прямая себестоимость, мощность и фактическая конверсия заявки в договор.", "status": "Спросить", "order": 176}, {"id": "brief-v3-77", "section": "brief", "group": "11 · Метрики и контроль решений", "title": "Как тестируем прибыльность неполной загрузки?", "body": "Сравнить один, два и три проекта в месяц с разным составом затрат.", "status": "Спросить", "order": 177}, {"id": "brief-v3-78", "section": "brief", "group": "11 · Метрики и контроль решений", "title": "Кто и когда принимает решение по итогам теста?", "body": "После какого числа разговоров или заявок назначается разбор. Что считаем достаточным сигналом.", "status": "Спросить", "order": 178}, {"id": "brief-v3-79", "section": "brief", "group": "11 · Метрики и контроль решений", "title": "Что в пульте может обновлять команда и как передаются правки?", "body": "Развести браузерную рабочую копию, перенос через JSON и версию, которую смотрят получатели ссылки.", "status": "Спросить", "order": 179}, {"id": "hyp-destination", "section": "hypotheses", "group": "P1 · Спрос", "title": "Свадьба-уикенд для гостей из разных городов", "status": "К проверке", "order": 0, "body": "**Основание:** Координация нескольких локаций и гостевой гайд видны в кейсе «Нулевой километр». Это подтверждает способность команды, а спрос предстоит проверить.\n\n**Как проверяем:** Пять интервью с парами, у которых часть гостей едет из другого города. Спросить о последней поездке на событие и показать образец гостевого гайда.\n\n**Решение по результату:** Продолжить, если минимум 3 из 5 сами называют гостевую логистику проблемой, а минимум 2 готовы заполнить бриф после просмотра программы. Если ценят только площадку, тестировать камерный пакет.", "link": "https://www.wedding-magazine.ru/wedding-day/kto-delaet-luchshie-svadby-na-altae"}, {"id": "hyp-intimate", "section": "hypotheses", "group": "P1 · Спрос", "title": "Камерная свадьба может быть удобнее для первого пилота", "status": "К проверке", "order": 1, "body": "**Основание:** В портфолио есть камерные форматы. Меньше площадок и один день сокращают число операций, однако прибыльность зависит от гонорара и состава команды.\n\n**Как проверяем:** Подготовить однотипные страницы «Камерная свадьба» и «Свадьба-уикенд». Использовать одну географию и источник обращений. Получить минимум по пять квалифицированных заявок.\n\n**Решение по результату:** Учитывать долю заявок, дошедших до принятой сметы, и валовую прибыль на доступный трудочас. При сопоставимом спросе первой брать услугу с более устойчивой экономикой.", "link": "https://www.allaltai.agency/portfolio"}, {"id": "hyp-picture", "section": "hypotheses", "group": "P1 · Предложение", "title": "Визуализация и смета могут дать больше доверия, чем общие обещания", "status": "К проверке", "order": 2, "body": "**Основание:** Визуализация до монтажа — предлагаемый элемент услуги. Arkadia уже предлагает персональную организацию и декор, поэтому сам перечень услуг слабо отличает предложение.\n\n**Как проверяем:** Показать 6 людям две версии одного кейса в перемешанном порядке. В первой фото, во второй бриф, эскиз, состав сметы и итог.\n\n**Решение по результату:** Оставить расширенный кейс, если минимум 4 из 6 могут объяснить, что именно агентство делает до монтажа, и предпочитают с ним оставить заявку.", "link": "https://www.arkadiaweddings.com/"}, {"id": "hyp-base-geography", "section": "hypotheses", "group": "P1 · Операции", "title": "Одна стартовая география уменьшит разброс смет и риск пилота", "status": "К проверке", "order": 3, "body": "**Основание:** В 2025 году официальная статистика отдельно считает браки по регионам. Она помогает сравнить базы, но не показывает, где пара заказывает event-услугу. Нужен замер доступности команды и площадок.\n\n**Как проверяем:** Сравнить Белград и Нови-Сад с ближайшими выездными вариантами по одинаковой анкете площадки. Получить минимум по три подтверждённых ответа.\n\n**Решение по результату:** Выбрать первую зону при наличии двух площадок с резервным сценарием, доступных координаторов и сметы, которую можно подготовить за согласованный срок.", "link": "https://publikacije.stat.gov.rs/G2026/HtmlE/G20261187.html"}, {"id": "hyp-venues", "section": "hypotheses", "group": "P1 · Каналы", "title": "Площадки могут приводить проекты, когда их собственный пакет заканчивается", "status": "К проверке", "order": 4, "body": "**Основание:** Square Nine предлагает услуги организации, питания и декора. Гипотеза о партнёрстве возникает там, где клиенту нужен маршрут между площадками, дополнительный день или помощь гостям вне отеля.\n\n**Как проверяем:** Пять разговоров с менеджерами площадок. Спросить, какие запросы они сейчас отклоняют и кого уже рекомендуют. Показать один конкретный пакет с разделением ответственности.\n\n**Решение по результату:** Продолжить канал, если минимум две площадки готовы рассмотреть пилотную рекомендацию и хотя бы одна согласовала распределение работ и порядок передачи заявки.", "link": "https://squarenine.rs/concierge-and-events/"}, {"id": "hyp-languages", "section": "hypotheses", "group": "P2 · Аудитория", "title": "Язык покупки и язык гостевого сервиса могут отличаться", "status": "К проверке", "order": 5, "body": "**Основание:** Свадьба с гостями из нескольких стран создаёт языковые задачи на разных этапах. По открытым предложениям видно, что международные клиенты уже обслуживаются местными игроками.\n\n**Как проверяем:** На интервью разнести язык первого контакта, договора, визуализации и программы гостя. Показать короткий бриф на двух языках, которые реально поддерживает команда.\n\n**Решение по результату:** Включать второй язык в стартовый комплект, если минимум 3 из 5 квалифицированных пар нуждаются в нём для конкретного этапа. Уточнить, кто обеспечивает качество.", "link": "https://www.arkadiaweddings.com/"}, {"id": "hyp-name-trust", "section": "hypotheses", "group": "P2 · Бренд", "title": "Связь с ALLALTAI может усиливать доверие, если география кейсов однозначна", "status": "К проверке", "order": 6, "body": "**Основание:** У действующей команды есть опубликованные российские кейсы и награда. Новому бренду нужно сохранить доказательство опыта и ясно обозначить место исполнения.\n\n**Как проверяем:** Показать 6 людям варианты с подписью «от команды ALLALTAI» и с подписью только в портфолио. Попросить объяснить, кто проводил кейс и где.\n\n**Решение по результату:** Выбрать вариант, где минимум 5 из 6 верно называют происхождение кейсов и большинство лучше понимает, кому доверяет новый проект.", "link": "https://www.wedding-magazine.ru/wedding-day/kto-delaet-luchshie-svadby-na-altae"}, {"id": "hyp-fees", "section": "hypotheses", "group": "P1 · Экономика", "title": "Оплата работы организатора становится понятнее при разделении гонорара и расходов события", "status": "К проверке", "order": 7, "body": "**Основание:** В исходных материалах есть раздельные функции организатора, поставщиков и площадок. Сербские ставки и фактическая себестоимость требуют отдельных данных.\n\n**Как проверяем:** Собрать сопоставимые цены локальных поставщиков и показать пяти участникам две формы сметы с одинаковыми суммами. Проверить, могут ли они назвать стоимость работы агентства и дорогие изменения.\n\n**Решение по результату:** Продолжить формат, если минимум 4 из 5 правильно понимают состав. Гонорар проверять отдельным расчётом прямых затрат и объёма команды."}, {"id": "hyp-b2b", "section": "hypotheses", "group": "P2 · Спрос", "title": "Узкий клиентский ужин или выезд может быть проще продать, чем полный MICE", "status": "К проверке", "order": 8, "body": "**Основание:** DMC Vekol уже описывает полноценную международную организацию. Опыт ALLALTAI даёт материал для более узкого предложения, которое можно сравнить по ясности сметы и скорости.\n\n**Как проверяем:** Пять интервью с HR, маркетологами или закупщиками по последнему выезду. Показать пакет на одну площадку с таймингом и одним ответственным.\n\n**Решение по результату:** Продолжить, если минимум два собеседника подтверждают повторяемую задачу с бюджетом и один готов согласовать пробный бриф. Если интерес общий, не смешивать B2B с запуском свадеб.", "link": "https://vekoldmc.com/"}, {"id": "hyp-proof-content", "section": "hypotheses", "group": "P2 · Продвижение", "title": "Публикации о ходе подготовки приведут более целевые обращения", "status": "К проверке", "order": 9, "body": "**Основание:** На публичных кейсах можно показать, как команда решала логистику и превращала идею в план. Гипотеза касается качества обращений, а не числа лайков.\n\n**Как проверяем:** Сделать по две публикации: только итоговая атмосфера и разбор реального решения. Использовать одинаковый призыв и метки источника.\n\n**Решение по результату:** Выбрать рубрику после сопоставимого охвата и достаточного числа обращений. Сравнить долю заявок, где уже указаны дата, формат и диапазон бюджета.", "link": "https://www.allaltai.agency/portfolio"}, {"id": "hyp-request-response", "section": "hypotheses", "group": "P2 · Продажи", "title": "Простой ответ с одним следующим шагом доведёт больше лидов до консультации", "status": "К проверке", "order": 10, "body": "**Основание:** Для сложной услуги важны доступность и понятность процесса. У команды пока нет замеров времени первого ответа и потерь.\n\n**Как проверяем:** Две недели фиксировать время первого ответа, понятность брифа, запись на консультацию и причину отказа. Сопоставлять обращения одинакового источника и рабочего времени.\n\n**Решение по результату:** Вводить целевой SLA после проверки пропускной способности. Продолжить шаблон, если больше квалифицированных заявок дошли до созвона без роста времени менеджера."}, {"id": "hyp-weather-ready", "section": "hypotheses", "group": "P1 · Операции", "title": "Понятный резервный сценарий может закрывать возражение Выездная площадка — риск", "status": "К проверке", "order": 11, "body": "**Основание:** Публичный кейс «Нулевой километр» показывает программу с несколькими местами. Опыт команды по подготовке таймингов позволяет проверить, повышает ли доверие конкретный протокол.\n\n**Как проверяем:** Подготовить по одной реальной схеме А и Б для двух площадок, сверить ограничения с персоналом и показать пяти парам.\n\n**Решение по результату:** Добавить как обязательную часть предложения, если менеджеры площадок подтвердили реализуемость, а минимум три пары сочли сценарий достаточным для выбора выездного формата.", "link": "https://www.wedding-magazine.ru/wedding-day/kto-delaet-luchshie-svadby-na-altae"}, {"id": "web-passport-stage", "section": "passport", "title": "Стадия", "body": "Проверка спроса и подготовка предложения для ивент-агентства в Сербии.", "order": 0}, {"id": "web-passport-products", "section": "passport", "title": "Пилотные продукты", "body": "Свадьба-уикенд, камерная свадьба и отдельный корпоративный тест.", "order": 1}, {"id": "web-passport-proof", "section": "passport", "title": "Ориентир по качеству", "body": "Публичные кейсы ALLALTAI показывают размах гостевой программы и способы раскрывать опыт команды.", "order": 2}, {"id": "web-passport-decision", "section": "passport", "title": "Первое решение", "body": "Выбрать продукт и географию после интервью с парами, проверки площадок и сравнения расчётной экономики.", "order": 3}, {"id": "web-tasks-interviews", "section": "tasks", "title": "Провести пять интервью с парами", "body": "Проверить спрос на координацию гостей, готовность заполнить бриф и различия между двумя форматами.", "order": 0, "status": "Сделать"}, {"id": "web-tasks-venues", "section": "tasks", "title": "Сверить условия площадок", "body": "Собрать сопоставимые ответы по доступным датам, резерву на плохую погоду и правилам внешнего монтажа.", "order": 1, "status": "Сделать"}, {"id": "web-tasks-name", "section": "tasks", "title": "Проверить две формулировки бренда", "body": "Оценить произношение, понятность услуги и ясность географии прошлых кейсов.", "order": 2, "status": "Сделать"}, {"id": "web-tasks-offers", "section": "tasks", "title": "Собрать две карточки предложения", "body": "Сравнить свадьбу-уикенд и камерную свадьбу на одинаковых вводных.", "order": 3, "status": "Сделать"}, {"id": "web-tasks-costs", "section": "tasks", "title": "Получить местные сметы", "body": "Посчитать каждую услугу через сопоставимые цены, объём работ команды и резерв.", "order": 4, "status": "Сделать"}, {"id": "web-tasks-partners", "section": "tasks", "title": "Проверить спрос у партнёров", "body": "Уточнить у менеджеров площадок, какие задачи они готовы передавать внешней команде.", "order": 5, "status": "Сделать"}, {"id": "web-tasks-publish", "section": "tasks", "title": "Подготовить первый материал о процессе", "body": "Согласовать набор кадров и показать, как устроена подготовка от брифа до координации.", "order": 6, "status": "Сделать"}, {"id": "web-tasks-leads", "section": "tasks", "title": "Завести журнал квалифицированных обращений", "body": "Фиксировать источник, формат, язык и результат до принятия решения о запуске.", "order": 7, "status": "Сделать"}, {"id": "web-contract-scope", "section": "contract", "title": "Состав работ", "body": "На старте уточнить, входят ли концепция, визуализация, менеджмент поставщиков, координация гостей и демонтаж.", "order": 0, "group": "Условия для согласования"}, {"id": "web-contract-money", "section": "contract", "title": "Гонорар и смета события", "body": "Согласовать порядок представления гонорара, услуг площадок, расходов поставщиков и резерва.", "order": 1, "group": "Условия для согласования"}, {"id": "web-contract-roles", "section": "contract", "title": "Роли и ответственность", "body": "Определить владельца проекта, координатора события, согласующего бюджет и ответственного за работу с гостями.", "order": 2, "group": "Организация"}, {"id": "web-assets-portfolio", "section": "assets", "title": "Публичное портфолио ALLALTAI", "body": "Примеры выездных и камерных событий.", "order": 0, "status": "Получено", "group": "Открытые источники", "link": "https://www.allaltai.agency/portfolio"}, {"id": "web-assets-case", "section": "assets", "title": "Свадьба-путешествие в отраслевом издании", "body": "Пример связки маршрута, площадок и гостевой программы.", "order": 1, "status": "Получено", "group": "Открытые источники", "link": "https://www.wedding-magazine.ru/wedding-day/kto-delaet-luchshie-svadby-na-altae"}, {"id": "web-assets-stats", "section": "assets", "title": "Статистика по бракам в Сербии", "body": "Официальная таблица регистраций по регионам. Используется как ориентир для сценария размера рынка.", "order": 2, "status": "Получено", "group": "Открытые источники", "link": "https://publikacije.stat.gov.rs/G2026/HtmlE/G20261187.html"}, {"id": "web-assets-quotes", "section": "assets", "title": "Сопоставимые сметы поставщиков", "body": "Запросить цены при одинаковом объёме работ и условиях.", "order": 3, "status": "Запросить", "group": "Для проверки"}, {"id": "web-assets-venue", "section": "assets", "title": "Анкеты первых площадок", "body": "Собрать технические и гостевые условия по единой форме.", "order": 4, "status": "Запросить", "group": "Для проверки"}, {"id": "web-brief-why", "section": "brief", "title": "Как объяснить покупателю, зачем ему это агентство?", "body": "Зафиксируйте обещание одним предложением и спросите, как покупатель перескажет его знакомому.", "order": 0, "status": "Спросить", "group": "00 · Первое решение"}, {"id": "web-brief-who", "section": "brief", "title": "Кто готов купить первым?", "body": "Назовите ситуацию клиента, обязательный результат и наиболее болезненную часть подготовки.", "order": 1, "status": "Спросить", "group": "00 · Первое решение"}, {"id": "web-brief-valid", "section": "brief", "title": "Что в предложении команда уже может подтвердить?", "body": "Выберите публичный кейс, рабочий протокол или согласованный пример.", "order": 2, "status": "Спросить", "group": "00 · Первое решение"}, {"id": "web-brief-budget", "section": "brief", "title": "Какой предел затрат на пилот согласован?", "body": "Запишите сумму, состав расходов и условие остановки.", "order": 3, "status": "Спросить", "group": "00 · Первое решение"}, {"id": "web-brief-reach", "section": "brief", "title": "Какой канал первым доведёт заявку до консультации?", "body": "Назовите формат первого касания, действие для клиента и признак квалифицированной заявки.", "order": 4, "status": "Спросить", "group": "00 · Первое решение"}, {"id": "web-brief-scope", "section": "brief", "title": "Кто и когда принимает решение о запуске?", "body": "Назначьте владельца решения и момент, когда будут собраны сопоставимые данные.", "order": 5, "status": "Спросить", "group": "00 · Первое решение"}, {"id": "web-strategy-products", "section": "strategy", "title": "Одинаково проверить два свадебных продукта", "body": "В одном языке, канале и географии сравнить заявки и принятые сметы. После сравнения выбрать первый формат.", "order": 0, "status": "Не начато", "group": "Продукт"}, {"id": "web-strategy-ops", "section": "strategy", "title": "Начать с одной зоны обслуживания", "body": "Сверить доступ команды, резервную схему, работу с площадками и подрядчиками.", "order": 1, "status": "Не начато", "group": "Операции"}, {"id": "web-strategy-sales", "section": "strategy", "title": "Показать клиенту процесс до оплаты", "body": "Разложить подготовку на консультацию, бриф, визуализацию, смету и согласование изменений.", "order": 2, "status": "Не начато", "group": "Продажи"}, {"id": "web-strategy-b2b", "section": "strategy", "title": "Считать корпоративный эксперимент отдельно", "body": "Проверить узкий формат для бизнеса на самостоятельной выборке и с отдельными затратами.", "order": 3, "status": "Не начато", "group": "Продажи"}, {"id": "web-knowledge-weekend", "section": "knowledge", "title": "Нулевой километр", "body": "Публичный кейс ALLALTAI о свадьбе-путешествии в нескольких местах. Используем как пример работы с маршрутом и гостями.", "order": 0, "group": "Публичные кейсы", "link": "https://www.wedding-magazine.ru/wedding-day/kto-delaet-luchshie-svadby-na-altae"}, {"id": "web-knowledge-portfolio", "section": "knowledge", "title": "Свадьбы на Алтае", "body": "В открытом портфолио есть камерные и выездные форматы. Проекты показывают российский опыт команды.", "order": 1, "group": "Публичные кейсы", "link": "https://www.allaltai.agency/portfolio"}, {"id": "web-knowledge-hotel", "section": "knowledge", "title": "YUTA", "body": "Публичный пример гостеприимства, где номер, территория, программа и кафе формируют единый опыт.", "order": 2, "group": "Публичные кейсы", "link": "https://yutahotel.ru/"}, {"id": "web-brandbook-promise", "section": "brandbook", "title": "Авторская идея и понятная подготовка", "body": "Рабочее обещание: поможем придумать событие, покажем, как оно будет выглядеть, и проведём его с заботой о гостях.", "order": 0, "status": "Гипотеза", "group": "Позиционирование"}, {"id": "web-brandbook-name", "section": "brandbook", "title": "Два варианта связи с ALLALTAI", "body": "Сравнить отдельное имя с подписью о команде и отдельное имя с упоминанием опыта только в портфолио.", "order": 1, "status": "Гипотеза", "group": "Нейминг"}, {"id": "web-brandbook-voice", "section": "brandbook", "title": "Гостеприимно и конкретно", "body": "Говорить через действия и решения: кто встречает гостей, как проходит согласование, как работает план Б.", "order": 2, "status": "Гипотеза", "group": "Голос"}, {"id": "web-audience-travel", "section": "audience", "title": "Пары, которые собирают гостей из разных городов", "body": "Проверить запрос на координацию трансферов, несколько дней программы и одного ответственного.", "order": 0, "status": "Гипотеза"}, {"id": "web-audience-small", "section": "audience", "title": "Пары, выбирающие камерное событие", "body": "Проверить ценность авторской концепции, понятной сметы и работы на одной площадке.", "order": 1, "status": "Гипотеза"}, {"id": "web-audience-b2b", "section": "audience", "title": "Команды, которым нужен клиентский ужин или выезд", "body": "Проверить, готовы ли маркетологи и HR оплачивать координацию одного небольшого события с ясным результатом.", "order": 2, "status": "Гипотеза"}, {"id": "web-jtbd-travel", "section": "jtbd", "title": "Собрать близких и самому прожить эти дни", "body": "Когда гости приезжают из разных мест, хочу один контакт и понятный план, чтобы не отвечать за логистику во время праздника.", "order": 0, "status": "Гипотеза", "group": "Свадьба-уикенд"}, {"id": "web-jtbd-intimate", "section": "jtbd", "title": "Увидеть идею до крупных расходов", "body": "Когда согласую небольшую свадьбу, хочу сравнить эскизы и состав сметы, чтобы выбрать оформление под свой бюджет.", "order": 1, "status": "Гипотеза", "group": "Камерная свадьба"}, {"id": "web-jtbd-business", "section": "jtbd", "title": "Защитить событие внутри команды", "body": "Когда мне поручили клиентское событие, хочу одну смету и план Б, чтобы быстро собрать согласование.", "order": 2, "status": "Гипотеза", "group": "Корпоративы"}, {"id": "web-cjm-map", "section": "cjm", "title": "Карта пути клиента", "body": "| Этап | Эмоция · гипотеза | Что дать клиенту |\n| --- | --- | --- |\n| Поиск | −1 | Короткое предложение и публичный кейс |\n| Знакомство | 0 | Бриф и диапазон объёма |\n| Концепция | +1 | Эскиз, смета и план Б |\n| Подготовка | 0 | Тайминг и гостевой гайд |\n| Событие | +2 | Контакт координатора |\n| После | +1 | Итоги и сбор обратной связи |", "order": 0, "status": "Черновик", "group": "Подготовка события"}, {"id": "web-cjm-risk", "section": "cjm", "title": "Узкое место · согласование сметы", "body": "Попросить трёх собеседников объяснить, что входит в смету и на каком этапе изменения влияют на цену.", "order": 1, "status": "Черновик", "group": "Подготовка события"}, {"id": "web-gap-arkadia", "section": "gap", "title": "Arkadia · организация и декор", "body": "Организация и оформление уже представлены в местном предложении. Проверяем, ценят ли клиенты явную процедуру визуализации и согласования.", "order": 0, "status": "Есть данные", "group": "Организаторы", "link": "https://www.arkadiaweddings.com/"}, {"id": "web-gap-square", "section": "gap", "title": "Square Nine · пакет отеля", "body": "Отель совмещает площадку, питание и организацию. Проверяем ценность координации программы за пределами одного места.", "order": 1, "status": "Есть данные", "group": "Площадки", "link": "https://squarenine.rs/concierge-and-events/"}, {"id": "web-gap-vekol", "section": "gap", "title": "DMC Vekol · корпоративные события", "body": "Сравниваем с местным предложением по корпоративным событиям и инсентив-турам. Узкий пилот проверяем отдельной выборкой.", "order": 2, "status": "Есть данные", "group": "Корпоративный рынок", "link": "https://vekoldmc.com/"}, {"id": "web-plan-process", "section": "plan", "title": "От идеи до готового пространства", "format": "Карусель", "comment": "Эскиз и результат в согласованном кейсе", "effect": "Запросы на консультацию", "status": "Идея", "order": 0}, {"id": "web-plan-weekend", "section": "plan", "title": "Как гости проживают свадьбу-уикенд", "format": "Reels", "comment": "Маршрут и одна деталь сервиса на этап", "effect": "Запросы на программу", "status": "Идея", "order": 1}, {"id": "web-plan-backup", "section": "plan", "title": "Что случится, если пойдёт дождь", "format": "Telegram", "comment": "Способ выбора между планами А и Б", "effect": "Содержательные ответы", "status": "Идея", "order": 2}, {"id": "web-plan-cost", "section": "plan", "title": "Что входит в работу агентства", "format": "Карусель", "comment": "Разделение объёма организатора и поставщиков", "effect": "Доля квалифицированных заявок", "status": "Идея", "order": 3}, {"id": "web-content-steps", "section": "content", "title": "Сценарий · эскиз рядом с итогом", "body": "Задача пары, ограничение площадки, эскиз, решение перед монтажом и результат.", "order": 0, "status": "Идея"}, {"id": "web-content-guest", "section": "content", "title": "Сценарий · три дня глазами гостя", "body": "Встреча, церемония, следующий день. К каждой сцене добавить одну деталь сервиса.", "order": 1, "status": "Идея"}, {"id": "web-pr-venue", "section": "pr", "title": "Совместный кейс с площадкой", "body": "Предложить разделить задачи и выпуск полезного материала для пар.", "order": 0, "status": "Идея", "group": "Партнёрства"}, {"id": "web-pr-guide", "section": "pr", "title": "Партнёрский гостевой гайд", "body": "Проверить интерес к практическому материалу о подготовке поездки для гостей.", "order": 1, "status": "Идея", "group": "Партнёрства"}, {"id": "web-events-tour", "section": "events", "title": "Разведка площадок", "body": "Проверить доступ, монтаж, акустику, гостевую логистику и резервную площадку.", "order": 0, "status": "Идея"}, {"id": "web-events-pilot", "section": "events", "title": "Пилот на одной площадке", "body": "Пройти путь от брифа до обратной связи и проверить расчёт трудозатрат.", "order": 1, "status": "Идея"}, {"id": "web-review-method", "section": "reviews", "title": "Сбор первых отзывов", "body": "Спросить, что помогло выбрать агентство, что облегчило подготовку и что можно улучшить. Для публикации уточнить согласие клиента.", "info": true}, {"id": "web-calls-agenda", "section": "calls", "title": "Повестка первого рабочего созвона", "body": "Выбрать продукт, географию и язык. Согласовать ответственных и входные цифры. Закрепить первые проверки.", "order": 0}, {"id": "web-team-cadence", "section": "team", "title": "Еженедельный разбор гипотез", "body": "Переносить результаты тестов в карточки. Каждую неделю фиксировать одно решение и ответственного за следующее действие.", "order": 0, "group": "Порядок работы"}, {"id": "web-team-data", "section": "team", "title": "Передача изменений", "body": "Карточки сохраняются в текущем браузере. Для переноса используйте экспорт и импорт JSON.", "order": 1, "group": "Порядок работы"}]}</script>
+
+<script>
+/* ============================================================================
+   BUSINESS PULT ENGINE v3.0 — Zero-Jump Calculators, Scenarios, Sync, JSON I/O
+   ============================================================================ */
+let INITIAL_SNAP = null;
+try{ INITIAL_SNAP = JSON.parse(document.getElementById("snapshot").textContent || "null"); }catch(e){ INITIAL_SNAP = null; }
+const CFG = INITIAL_SNAP?.config || {};
+const STORE_KEY = "pult_state_" + (CFG.slug || "business_pult_v3");
+const READONLY = !!CFG.readonly;
+
+const DEFAULT_SECTIONS = [
+  {key:"overview", label:"Обзор", nav:"Проект"},
+  {key:"tasks", label:"Задачи", nav:"Проект", fields:["title","date","owner","status","body"], statuses:["Сделать","В работе","Ждём клиента","Готово"], byDate:true,
+    add:"Добавить задачу", titleL:"Задача", bodyL:"Детали"},
+  {key:"contract", label:"Договор и пакет", nav:"Проект", fields:["group","title","body"], groupBy:"group",
+    add:"Добавить пункт", titleL:"Пункт", bodyL:"Подробности"},
+  {key:"assets", label:"Материалы", nav:"Проект", fields:["group","title","link","body","status"], statuses:["Запросить","Запрошено","Получено"], groupBy:"group",
+    add:"Добавить материал", titleL:"Материал", bodyL:"Комментарий"},
+  {key:"brief", label:"Бриф: вопросы и ответы", nav:"Стратегия", fields:["group","title","body","answer","status"], statuses:["Спросить","Спросили","Ответ есть","Решено"], groupBy:"group",
+    add:"Добавить вопрос", titleL:"Вопрос", bodyL:"Контекст и уточнения"},
+  {key:"hypotheses", label:"Гипотезы", nav:"Стратегия", fields:["group","title","body","answer","owner","status","link"], statuses:["К проверке","Проверяем","Подтверждена","Отклонена"], groupBy:"group", add:"Добавить гипотезу", titleL:"Гипотеза", bodyL:"Основание, проверка и критерий решения"},
+  {key:"strategy", label:"Стратегия по КП", nav:"Стратегия", fields:["group","title","body","owner","status"], statuses:["Не начато","В работе","На согласовании","Готово"], groupBy:"group",
+    add:"Добавить раздел", titleL:"Раздел стратегии", bodyL:"Что сделать / что уже есть"},
+  {key:"knowledge", label:"База знаний ниши", nav:"Стратегия", fields:["group","title","body","link"], groupBy:"group",
+    add:"Добавить статью", titleL:"Тема", bodyL:"Текст"},
+  {key:"brandbook", label:"Брендбук", nav:"Стратегия", fields:["group","title","body","status","link"], statuses:["Гипотеза","Факт от клиента","Согласовано"], groupBy:"group",
+    add:"Добавить пункт", titleL:"Пункт", bodyL:"Описание"},
+  {key:"audience", label:"Аудитория", nav:"Стратегия", fields:["title","body","status"], statuses:["Гипотеза","Проверяем","Подтверждено"],
+    add:"Добавить сегмент", titleL:"Сегмент", bodyL:"Портрет, мотивы, где искать"},
+  {key:"jtbd", label:"JTBD-сегменты", nav:"Стратегия", fields:["group","title","body","status"], statuses:["Гипотеза","Есть подтверждения","Подтверждено"], groupBy:"group",
+    add:"Добавить сегмент", titleL:"Кто покупает — главная работа", bodyL:"Core Job, Job Story, триггер, страх, критерии, решение, сообщение"},
+  {key:"cjm", label:"CJM: путь клиента", nav:"Стратегия", fields:["group","title","body","status"], statuses:["Черновик","Проверяем","Утверждено"], groupBy:"group",
+    add:"Добавить этап", titleL:"Этап", bodyL:"Действия, точки контакта, мотивация, страхи, эмоции, проблемы и возможности"},
+  {key:"gap", label:"GAP-анализ", nav:"Стратегия", fields:["group","title","body","status"], statuses:["Гипотеза","Есть данные","Берём в работу"], groupBy:"group",
+    add:"Добавить пункт", titleL:"Пункт", bodyL:"Потребность, доказательства, конкуренты, разрыв, наша возможность"},
+  {key:"plan", label:"Контент-план", nav:"Продвижение", view:"table", from:CFG.planFrom || "2026-12-01",
+    fields:["date","title","format","comment","effect","promo","link","status","owner","author","designer"],
+    statuses:["Идея","В работе","Запланирован","Опубликован"], byDate:true,
+    opts:{
+      format: CFG.contentFormats || ["Пост","Пост-карусель","Reels","Сторис","Telegram","Рассылка"],
+      owner: CFG.teamMembers || ["Руководитель","Стратег","SMM","Дизайнер"],
+      author: CFG.teamMembers || ["Руководитель","Стратег","SMM","Дизайнер"],
+      designer: CFG.teamMembers || ["Руководитель","Стратег","SMM","Дизайнер"]
+    },
+    add:"Добавить публикацию", titleL:"Тема"},
+  {key:"content", label:"Контент: черновики", nav:"Продвижение", fields:["channel","title","body","status"], statuses:["Идея","В работе","Готово к показу","Ушло клиенту"],
+    add:"Добавить идею", titleL:"Публикация", bodyL:"Сценарий, текст, референсы", channelL:"Формат"},
+  {key:"pr", label:"PR и спецпроекты", nav:"Продвижение", fields:["group","date","channel","title","body","status"], statuses:["Идея","Оцениваем","Берём","Ушло клиенту","Отказались"], groupBy:"group",
+    add:"Добавить идею", titleL:"Механика", bodyL:"Как работает, бюджет, риски", channelL:"Где / бюджет"},
+  {key:"events", label:"Ивенты", nav:"Продвижение", fields:["date","title","body","status"], statuses:["Идея","Планируем","Подтверждено","Прошло"], byDate:true,
+    add:"Добавить ивент", titleL:"Ивент", bodyL:"Формат, гости, бюджет"},
+  {key:"reviews", label:"Отзывы", nav:"Продвижение", fields:["date","channel","rating","title","body","status"], statuses:["Новый","Ответили","Разобрали"], byDate:true, desc:true,
+    add:"Добавить отзыв", titleL:"Кратко", bodyL:"Текст отзыва и ответ", channelL:"Где оставлен"},
+  {key:"metrics", label:"Метрики и калькуляторы", nav:"Аналитика", view:"dashboard"},
+  {key:"calls", label:"Созвоны", nav:"Кухня", store:"team", fields:["title","date","body","link"], byDate:true, desc:true, long:true,
+    add:"Добавить созвон", titleL:"Тема", bodyL:"Итоги / расшифровка"},
+  {key:"team", label:"Заметки команды", nav:"Кухня", store:"team", fields:["group","title","body"], groupBy:"group",
+    add:"Добавить заметку", titleL:"Заметка", bodyL:"Текст"},
+];
+
+const S = DEFAULT_SECTIONS.filter(sec => CFG.sections.includes(sec.key)).map(sec => {
+  const ov = CFG.sectionOverrides?.[sec.key];
+  return ov ? {...sec, ...ov} : sec;
+});
+const BY = Object.fromEntries(S.map(s=>[s.key,s]));
+const NAVC = {"Проект":"lagoon","Стратегия":"leaf","Продвижение":"ochre","Аналитика":"violet","Кухня":"danger"};
+const FIELD = {answer:"Ответ / результат", group:"Блок / рубрика", title:"Название", body:"Текст", status:"Статус", date:"Дата", owner:"Ответственный", channel:"Канал", link:"Ссылка", rating:"Оценка, 1–5", format:"Формат", comment:"Комментарий", effect:"Ожидаемый эффект", promo:"Реклама и продвижение", author:"Автор", designer:"Дизайнер / монтажёр"};
+const MONTHS = ["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
+const WD = ["вс","пн","вт","ср","чт","пт","сб"];
+const CUR = CFG.currency || "₽";
+
+/* ---------- состояние + localStorage ---------- */
+function clone(obj){ return JSON.parse(JSON.stringify(obj)); }
+function upgradeState(state){
+  const previous = Number(state.revision) || 1;
+  if(previous >= CFG.revision) return state;
+  const existing = new Set(state.items.map(card=>card.id));
+  const additions = INITIAL_SNAP.items.filter(card=>card.revision > previous && !existing.has(card.id));
+  return {...state, revision:CFG.revision, pages:{...INITIAL_SNAP.pages,...state.pages}, items:[...state.items,...additions]};
+}
+function loadState(){
+  if(!READONLY){
+    try{
+      const saved = localStorage.getItem(STORE_KEY);
+      if(saved){
+        const parsed = JSON.parse(saved);
+        if(parsed && Array.isArray(parsed.items)){
+          const upgraded = upgradeState(parsed);
+          if(upgraded !== parsed) localStorage.setItem(STORE_KEY, JSON.stringify(upgraded));
+          return upgraded;
+        }
+      }
+    }catch(e){}
+  }
+  return clone({
+    revision: CFG.revision,
+    generatedAt: INITIAL_SNAP?.generatedAt || new Date().toISOString(),
+    items: INITIAL_SNAP?.items || [],
+    pages: INITIAL_SNAP?.pages || {}
+  });
+}
+let STATE = loadState();
+let items = STATE.items, pages = STATE.pages;
+let canWrite = !READONLY, isTeam = !READONLY;
+const canCalculate = () => canWrite || CFG.publicPreview === true;
+let route = "overview", filter = {status:"all", q:"", group:""}, open = new Set(), calcTab = "all";
+let syncCalc = true, activeScenario = "base";
+
+function persist(){
+  if(READONLY) return;
+  STATE.items = items; STATE.pages = pages; STATE.updatedAt = new Date().toISOString();
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); }catch(e){}
+}
+
+const visible = s => !!s && (!s.store || isTeam);
+const $ = s => document.querySelector(s);
+const safeLink = value => {
+  const link = String(value || "").trim();
+  return /^(https?:\/\/|\.\.\/[^/\\])/i.test(link) ? link : "";
+};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function inline(t){
+  return t.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
+          .replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+}
+function rich(src){
+  const lines = esc(src).split(/\r?\n/); let html = "", ul = false, para = [], tbl = [];
+  const flush = () => { if (para.length){ html += "<p>"+inline(para.join("<br>"))+"</p>"; para = []; } };
+  const cells = r => r.trim().replace(/^\||\|$/g,"").split("|").map(c=>inline(c.trim()));
+  const flushT = () => { if(!tbl.length) return; const rows = tbl.filter(r=>!/^\|?[\s:|-]+\|?$/.test(r.trim()));
+    if(!rows.length){ tbl=[]; return; }
+    const [hd,...bd] = rows; html += `<div class="tbl"><table><thead><tr>${cells(hd).map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${bd.map(r=>`<tr>${cells(r).map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; tbl = []; };
+  for (const raw of lines){
+    const l = raw.trimEnd();
+    if (/^\s*\|/.test(l)){ flush(); if(ul){html+="</ul>";ul=false} tbl.push(l); continue; }
+    flushT();
+    if (/^\s*[-•]\s+/.test(l)){ flush(); if(!ul){html+="<ul>";ul=true} html += "<li>"+inline(l.replace(/^\s*[-•]\s+/,""))+"</li>"; continue; }
+    if (ul){ html+="</ul>"; ul=false; }
+    if (/^##\s+/.test(l)){ flush(); html += "<h4>"+inline(l.replace(/^##\s+/,""))+"</h4>"; continue; }
+    if (!l.trim()){ flush(); continue; }
+    para.push(l);
+  }
+  flush(); flushT(); if (ul) html += "</ul>"; return html;
+}
+const today = () => { const d=new Date(); d.setHours(0,0,0,0); return d; };
+const parseD = s => { const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||""); return m? new Date(+m[1],m[2]-1,+m[3]) : null; };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+function plural(n,a,b,c){ n=Math.abs(n)%100; const k=n%10; if(n>10&&n<20)return c; if(k>1&&k<5)return b; if(k===1)return a; return c; }
+function toast(t){ const el=$("#toast"); el.textContent=t; el.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>el.hidden=true,2200); }
+const ofSec = k => items.filter(i=>i.section===k);
+function tone(sec, st){ const i = (sec.statuses||[]).indexOf(st); if(i<0) return "t0"; const n=sec.statuses.length; if(i===n-1) return "t3"; if(sec.key==="tasks"&&i===2) return "t2"; return i===0?"t0":(i===1?"t1":"t2"); }
+const num = v => { const x = parseFloat(String(v).replace(",",".")); return isFinite(x) ? x : 0; };
+const fmt = n => isFinite(n) ? Math.round(n).toLocaleString("ru-RU") : "—";
+const fmt1 = n => isFinite(n) ? n.toLocaleString("ru-RU",{minimumFractionDigits:1,maximumFractionDigits:1}) : "—";
+const fmt2 = n => isFinite(n) ? n.toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2}) : "—";
+const fmtK = n => !isFinite(n) ? "—" : Math.abs(n)>=1000000 ? (n/1000000).toLocaleString("ru-RU",{maximumFractionDigits:2})+" млн" : Math.abs(n)>=10000 ? Math.round(n/1000).toLocaleString("ru-RU")+" тыс." : fmt(n);
+const fmtCur = n => !isFinite(n) ? "—" : fmt(n) + " " + CUR;
+const fmtCurK = n => !isFinite(n) ? "—" : fmtK(n) + " " + CUR;
+const snapDate = () => { const d = STATE?.updatedAt || STATE?.generatedAt ? new Date(STATE.updatedAt || STATE.generatedAt) : null; return d ? d.toLocaleString("ru-RU",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}) : ""; };
+
+/* ---------- процедурный баннер шапки ---------- */
+function drawHero(){
+  const c = $("#heroCanvas"), r = c.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio||1);
+  if(!r.width || !r.height) return;
+  c.width = Math.round(r.width*dpr); c.height = Math.round(r.height*dpr);
+  const x = c.getContext("2d"); x.scale(dpr,dpr);
+  const W=r.width, H=r.height;
+  const pat = CFG.headerPattern || "topo";
+  const c1 = CFG.headerGrad?.[0] || "#C97C3B";
+  const c2 = CFG.headerGrad?.[1] || "#9E5320";
+  const g = x.createLinearGradient(0,0,W,H); g.addColorStop(0,c1); g.addColorStop(1,c2);
+  x.fillStyle = g; x.fillRect(0,0,W,H);
+  let seed = 13;
+  const rnd = () => { seed = (seed*16807)%2147483647; return seed/2147483647; };
+
+  if(pat === "topo"){
+    x.strokeStyle = "rgba(34,26,20,.22)"; x.lineWidth = 1.6;
+    const hubs = [[W*0.18,H*0.25],[W*0.52,H*0.9],[W*0.84,H*0.2],[W*0.36,H*-0.1],[W*0.72,H*0.75]];
+    hubs.forEach(([hx,hy],idx)=>{
+      for(let k=1;k<=7;k++){
+        const rad = k*26 + (idx%2)*10;
+        x.beginPath();
+        for(let a=0;a<=6.32;a+=0.15){
+          const wobble = Math.sin(a*3 + idx)*6 + Math.cos(a*2 - k)*4;
+          const px = hx + Math.cos(a)*(rad + wobble), py = hy + Math.sin(a)*(rad*0.72 + wobble*0.6);
+          if(a===0) x.moveTo(px,py); else x.lineTo(px,py);
+        }
+        x.stroke();
+      }
+    });
+    x.fillStyle = "rgba(255,244,226,.16)";
+    for(let i=0;i<36;i++){
+      const px = rnd()*W, py = rnd()*H, rr = 3+rnd()*6;
+      x.beginPath(); x.ellipse(px,py,rr*1.4,rr,rnd()*3.14,0,7); x.fill();
+    }
+  } else if(pat === "arches"){
+    const step = 64; x.strokeStyle = "rgba(255,255,255,.22)"; x.lineWidth = 2;
+    for(let yy=0; yy<H+step; yy+=step*0.6){
+      for(let xx=-step; xx<W+step; xx+=step){
+        const ox = ((yy/(step*0.6)|0)%2)*step/2;
+        x.beginPath(); x.arc(xx+ox, yy, step*0.48, Math.PI, 0); x.stroke();
+      }
+    }
+  } else if(pat === "grid"){
+    x.strokeStyle = "rgba(255,255,255,.16)"; x.lineWidth = 1;
+    const step = 36;
+    for(let xx=0; xx<W; xx+=step){ x.beginPath(); x.moveTo(xx,0); x.lineTo(xx,H); x.stroke(); }
+    for(let yy=0; yy<H; yy+=step){ x.beginPath(); x.moveTo(0,yy); x.lineTo(W,yy); x.stroke(); }
+    x.fillStyle = "rgba(255,255,255,.26)";
+    for(let xx=0; xx<W; xx+=step*2){ for(let yy=0; yy<H; yy+=step*2){ x.beginPath(); x.arc(xx,yy,2.5,0,7); x.fill(); } }
+  } else {
+    x.strokeStyle = "rgba(255,255,255,.2)"; x.lineWidth = 2;
+    for(let yy=-20; yy<H+40; yy+=18){
+      x.beginPath();
+      for(let xx=0; xx<=W; xx+=16){
+        const py = yy + Math.sin(xx*0.015 + yy*0.05)*10;
+        if(xx===0) x.moveTo(xx,py); else x.lineTo(xx,py);
+      }
+      x.stroke();
+    }
+  }
+}
+
+/* ---------- навигация ---------- */
+function renderNav(){
+  let html="", last="";
+  for(const s of S){
+    if(!visible(s)) continue;
+    const g = `--g:var(--${NAVC[s.nav]||"muted"})`;
+    if(s.nav!==last){ html+=`<div class="navgroup" style="${g}">${esc(s.nav)}</div>`; last=s.nav; }
+    const n = s.key==="overview"||s.view==="dashboard" ? "" : ofSec(s.key).length;
+    html+=`<a href="#${s.key}" style="${g}" ${route===s.key?'aria-current="page"':""}><span>${esc(s.label)}</span><span class="n">${n}</span></a>`;
+  }
+  $("#nav").innerHTML = html;
+  const cur = $("#nav [aria-current]"); if(cur && innerWidth<960) cur.scrollIntoView({block:"nearest",inline:"center"});
+}
+function go(){ const h=(location.hash||"").slice(1); route = BY[h] && visible(BY[h]) ? h : "overview"; filter={status:"all",q:"",group:""}; render(); scrollTo({top:0}); }
+addEventListener("hashchange", go);
+
+/* ---------- шапка ---------- */
+function renderTop(){
+  const p = pages.project || {};
+  if(p.subtitle || p.city){
+    $("#brandSub").textContent = p.subtitle || `${p.niche||"Бизнес"} · ${p.city||""} · пульт управления`;
+  }
+  const od = parseD(p.openDate);
+  if(od){
+    const d = Math.round((od - today())/864e5);
+    const label = p.milestoneLabel || "до запуска";
+    $("#countBox").hidden=false;
+    if(d>0){ $("#countN").textContent=d; $("#countT").innerHTML=`${plural(d,"день","дня","дней")} ${esc(label)}<br>${od.getDate()} ${MONTHS[od.getMonth()]}`; }
+    else if(d===0){ $("#countN").textContent="0"; $("#countT").textContent="Запуск сегодня"; }
+    else { $("#countN").textContent=-d; $("#countT").innerHTML=`${plural(-d,"день","дня","дней")}<br>после запуска`; }
+  }
+  if(READONLY){ $("#topTools").hidden = true; }
+  else {
+    const rb = $("#btnRole");
+    rb.setAttribute("aria-pressed", String(isTeam));
+    rb.textContent = isTeam ? "Редактирование" : "Просмотр";
+  }
+}
+
+/* ---------- обзор ---------- */
+function renderOverview(){
+  const p = pages.project || {};
+  const passport = ofSec("passport").sort(sorter({}));
+  const tasks = ofSec("tasks").filter(t=>t.status!=="Готово").sort((a,b)=>(a.date||"9")<(b.date||"9")?-1:1).slice(0,6);
+  const openQ = ofSec("brief").filter(t=>t.status==="Спросить"||!t.status).length;
+  const tiles = [
+    ["brief", openQ, `${plural(openQ,"вопрос","вопроса","вопросов")} к брифу без ответа`],
+    ["tasks", ofSec("tasks").filter(t=>t.status!=="Готово").length, "открытых задач"],
+    ["knowledge", ofSec("knowledge").length, "кейсов в подборке"],
+    ["assets", ofSec("assets").filter(t=>t.status==="Получено").length, "полученных материалов"],
+  ];
+  if(CFG.publicPreview) tiles.splice(0, tiles.length,
+    ["audience", ofSec("audience").length, "аудитории для проверки"],
+    ["knowledge", ofSec("knowledge").length, "примера опыта"],
+    ["plan", ofSec("plan").length, "темы публикаций"],
+    ["metrics", 7, "калькуляторов"]);
+  return `<div class="eyebrow">Проект${p.client?" · "+esc(p.client):""}</div>
+  <div class="head"><h1>${esc(p.slogan||"Пульт управления бизнесом")}</h1></div>
+  ${pages.overview?.intro ? `<div class="intro">${rich(pages.overview.intro)}</div>`:""}
+  ${canWrite?`<div class="quick">
+    <button class="btn primary" data-add="tasks">+ Задача</button>
+    <button class="btn" data-add="brief">+ Вопрос к брифу</button>
+    ${BY.hypotheses?`<a class="btn" href="#hypotheses">Гипотезы и проверки</a>`:""}
+    
+    <a class="btn" href="#metrics">Сценарии и метрики →</a>
+  </div>`:""}
+  <div class="tiles">${tiles.filter(([key])=>BY[key]).map(([k,n,t])=>`<a class="tile" href="#${k}"><b>${n}</b><small>${t}</small></a>`).join("")}</div>
+  <div class="cols${BY.tasks?"":" shared-overview"}">
+    <section class="group"><h2>Паспорт проекта</h2>
+      ${passport.length ? `<dl class="passport">${passport.map(i=>`<div class="pp"><dt>${esc(i.title)}</dt><dd>${rich(i.body||"")}</dd>${canWrite?`<div class="row-btns"><button class="btn ghost" data-edit="${i.id}" aria-label="Изменить">✎</button></div>`:""}</div>`).join("")}</dl>`
+        : empty("Паспорт пока пуст","Здесь будут ключевые факты о бренде: формат, концепция, город, дата запуска.")}
+      ${canWrite?`<div class="quick"><button class="btn ghost" data-add="passport">+ Строка паспорта</button></div>`:""}
+    </section>
+${BY.tasks ? `    <section class="group"><h2>Ближайшие задачи</h2>
+      ${tasks.length ? `<div class="list">${tasks.map(i=>card(BY.tasks,i)).join("")}</div>` : empty("Открытых задач нет","Добавьте задачу кнопкой «+ Задача».")}
+      <div class="quick"><a class="btn ghost" href="#tasks">Все задачи →</a></div>
+    </section>` : ""}
+  </div>`;
+}
+function empty(t,s){ return `<div class="empty"><strong>${esc(t)}</strong>${esc(s)}</div>`; }
+
+/* ---------- карточки и разделы ---------- */
+function sorter(sec){
+  return (a,b)=>{
+    if(sec.byDate){ const da=a.date||"9999", dbb=b.date||"9999"; if(da!==dbb) return sec.desc? (da<dbb?1:-1) : (da<dbb?-1:1); }
+    const oa=a.order??1e9, ob=b.order??1e9; if(oa!==ob) return oa-ob;
+    return (a.createdAt||"")<(b.createdAt||"")?-1:1;
+  };
+}
+function card(sec,i){
+  const d = parseD(i.date), hasDate = sec.fields?.includes("date");
+  const late = d && d<today() && sec.statuses && i.status!==sec.statuses[sec.statuses.length-1];
+  const long = (i.body||"").length>420 || (i.body||"").split("\n").length>7;
+  const isOpen = open.has(i.id);
+  const tags = [];
+  if(i.channel) tags.push(i.channel);
+  if(i.owner) tags.push("👤 "+i.owner);
+  if(i.rating) tags.push("★".repeat(Math.max(0,Math.min(5,+i.rating||0))));
+  return `<article class="item ${hasDate?"":"nodate"}">
+    ${hasDate?`<div class="date ${late?"late":""}">${d?`<b>${d.getDate()}</b>${MONTHS[d.getMonth()]}`:"без даты"}</div>`:""}
+    <div><div class="it-title">${esc(i.title||"Без названия")}</div>
+      ${tags.length||i.link?`<div class="meta">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}${safeLink(i.link)?`<a class="tag" href="${esc(safeLink(i.link))}" target="_blank" rel="noopener">ссылка ↗</a>`:""}</div>`:""}
+    </div>
+    <div class="right">
+      ${sec.statuses&&!i.info?`<button class="pill ${tone(sec,i.status)}" data-cycle="${i.id}" ${canWrite?"":"disabled"} title="${canWrite?"Нажмите, чтобы сменить статус":""}">${esc(i.status||sec.statuses[0])}</button>`:""}
+      ${canWrite?`<div class="row-btns"><button class="btn ghost card-edit" data-edit="${i.id}">Редактировать</button></div>`:""}
+    </div>
+    ${i.answer?`<div class="body card-answer"><strong>${sec.key==="hypotheses"?"Результат проверки":"Ответ"}</strong>${rich(i.answer)}</div>`:""}
+    ${i.body?`<div class="body ${long&&!isOpen?"clamp":""}">${rich(i.body)}</div>${long?`<button class="more" data-toggle="${i.id}">${isOpen?"Свернуть":"Читать полностью"}</button>`:""}`:""}
+  </article>`;
+}
+function renderSection(sec){
+  if(sec.view==="dashboard") return renderMetrics(sec);
+  const all = ofSec(sec.key).sort(sorter(sec));
+  const q = filter.q.trim().toLowerCase();
+  const list = all.filter(i => (!filter.group || i.group === filter.group) && (filter.status==="all" || i.info || (i.status||sec.statuses?.[0])===filter.status) &&
+     (!q || [i.title,i.body,i.answer,i.group,i.channel,i.owner,i.comment].join(" ").toLowerCase().includes(q)));
+  const intro = pages[sec.key]?.intro;
+  const canGroup = sec.key === "brief" || sec.key === "hypotheses";
+  const groups = canGroup ? [...new Set(all.map(card=>card.group).filter(Boolean))] : [];
+  const groupSelect = groups.length ? `<select id="group-filter" class="search" aria-label="Блок"><option value="">Все блоки</option>${groups.map(group=>`<option value="${esc(group)}"${group===filter.group?" selected":""}>${esc(group)}</option>`).join("")}</select>` : "";
+  let h = `<div class="eyebrow" style="color:var(--${NAVC[sec.nav]||"ochre"})">${esc(sec.nav)}</div>
+  <div class="head"><h1>${esc(sec.label)}</h1>
+    <div class="actions">${canWrite?`<button class="btn primary" data-add="${sec.key}">+ ${esc(sec.add)}</button><button class="btn ghost" data-intro="${sec.key}">Описание раздела</button>`:""}</div></div>
+  ${intro?`<div class="intro">${rich(intro)}</div>`:""}
+  <div class="toolbar">
+    ${sec.statuses?["all",...sec.statuses].map(st=>`<button class="chip" data-filter="${esc(st)}" aria-pressed="${filter.status===st}">${st==="all"?"Все":esc(st)} <span class="n">${st==="all"?all.length:all.filter(i=>!i.info&&(i.status||sec.statuses[0])===st).length}</span></button>`).join(""):""}
+    ${groupSelect}
+    <input class="search" id="q" type="search" placeholder="Поиск в разделе" value="${esc(filter.q)}" aria-label="Поиск в разделе">
+  </div>`;
+  if(sec.view==="table"){ h += renderPlan(sec, list, all); return h; }
+  if(!all.length){ h += empty("В разделе пока пусто", canWrite?`Нажмите «+ ${sec.add}», чтобы добавить первую запись.`:"Записи появятся, когда команда их добавит."); return h; }
+  if(!list.length){ h += empty("Ничего не найдено","Сбросьте фильтр или измените запрос."); return h; }
+  if(sec.groupBy){
+    const groups = []; const m = new Map();
+    for(const i of list){ const g=i.group||"Без рубрики"; if(!m.has(g)){m.set(g,[]);groups.push(g)} m.get(g).push(i); }
+    h += groups.map(g=>`<section class="group"><h2>${esc(g)}</h2><div class="list">${m.get(g).map(i=>card(sec,i)).join("")}</div></section>`).join("");
+  } else h += `<div class="list">${list.map(i=>card(sec,i)).join("")}</div>`;
+  return h;
+}
+
+/* ============================================================================
+   МЕТРИКИ И КАЛЬКУЛЯТОРЫ v3.0 (Zero-Jump + Scenarios + Cross-Sync + Declarative KPIs)
+   ============================================================================ */
+const MCFG = CFG.metrics || {};
+const MDEF = {
+  seats: 48, turns: 3.5, days: 30, load: 55, share: 25, r2p: 3.5, r2l: 1.4, l2v: 18, real: 60,
+  pop: 1318000, young: 28, socialPen: 68, catShare: 32, localPool: 4200, localAct: 38, localDays: 3, capture: 14,
+  aov: 1150, margin: 64, repeatYr: 6, mktBudget: 180000, fixedCost: 620000, cpl: 260, ueCr: 22,
+  revGoal: 2400000, revAov: 1150, revRepeatShare: 40, revFreq: 2.2, revCtr: 2.1, revCrLead: 8, revCrSale: 22,
+  smmSubs: 4800, smmReach: 6800, smmViews: 11200, smmLikes: 240, smmComm: 22, smmShares: 78, smmSaves: 62,
+  smmClicks: 210, smmLeads: 34, smmSpend: 7800, smmInvites: 1.8, smmRefCr: 18,
+  ch1Name: "Контент / Reels", ch1Bud: 65000, ch1Cpm: 380, ch1Cpl: 240, ch1Cr: 20,
+  ch2Name: "Блогеры и PR", ch2Bud: 50000, ch2Cpm: 520, ch2Cpl: 310, ch2Cr: 24,
+  ch3Name: "Карты (2ГИС/Яндекс)", ch3Bud: 35000, ch3Cpm: 450, ch3Cpl: 190, ch3Cr: 32,
+  ch4Name: "Таргет / Контекст", ch4Bud: 40000, ch4Cpm: 620, ch4Cpl: 340, ch4Cr: 18,
+  slaLeads: 320, slaNow: 45, slaTarget: 10, slaLossPct: 28, slaCr: 22, slaAov: 1150,
+  ...(MCFG.defaults || {})
+};
+
+function mState(){
+  if(!pages.metrics) pages.metrics = {params:{}, facts:{}, period:""};
+  const p = pages.metrics;
+  p.params = {...MDEF, ...(p.params||{})};
+  if(!p.facts) p.facts = {};
+  return p;
+}
+
+function applyScenario(mode){
+  const st = mState();
+  const B = {...MDEF};
+  activeScenario = mode;
+  if(mode === "pess"){
+    st.params = {
+      ...B,
+      load: Math.max(15, Math.round(B.load * 0.78)),
+      r2l: +(B.r2l * 0.75).toFixed(2),
+      l2v: Math.max(3, Math.round(B.l2v * 0.75)),
+      real: Math.max(25, Math.round(B.real * 0.8)),
+      cpl: Math.round(B.cpl * 1.25),
+      ueCr: Math.max(5, Math.round(B.ueCr * 0.78)),
+      repeatYr: +(B.repeatYr * 0.8).toFixed(1),
+      revCrSale: Math.max(5, Math.round(B.revCrSale * 0.8)),
+      ch1Cr: Math.max(5, Math.round(B.ch1Cr * 0.78)),
+      ch2Cr: Math.max(5, Math.round(B.ch2Cr * 0.78)),
+      ch3Cr: Math.max(5, Math.round(B.ch3Cr * 0.78)),
+      ch4Cr: Math.max(5, Math.round(B.ch4Cr * 0.78)),
+    };
+  } else if(mode === "opt"){
+    st.params = {
+      ...B,
+      load: Math.min(92, Math.round(B.load * 1.18)),
+      r2l: +(B.r2l * 1.25).toFixed(2),
+      l2v: Math.min(80, Math.round(B.l2v * 1.25)),
+      real: Math.min(100, Math.round(B.real * 1.2)),
+      cpl: Math.max(40, Math.round(B.cpl * 0.82)),
+      ueCr: Math.min(80, Math.round(B.ueCr * 1.22)),
+      repeatYr: +(B.repeatYr * 1.25).toFixed(1),
+      revCrSale: Math.min(80, Math.round(B.revCrSale * 1.2)),
+      ch1Cr: Math.min(80, Math.round(B.ch1Cr * 1.22)),
+      ch2Cr: Math.min(80, Math.round(B.ch2Cr * 1.22)),
+      ch3Cr: Math.min(80, Math.round(B.ch3Cr * 1.22)),
+      ch4Cr: Math.min(80, Math.round(B.ch4Cr * 1.22)),
+    };
+  } else {
+    st.params = {...B};
+  }
+  persist();
+  render();
+  toast(mode==="pess"?"Сценарий: Пессимистичный":mode==="opt"?"Сценарий: Оптимистичный":"Сценарий: Базовый");
+}
+
+function mcalc(P){
+  const cap = P.seats;
+  const used = cap * P.load / 100;
+  const gI = used * P.share / 100;
+  const lI = P.l2v > 0 ? gI / (P.l2v / 100) : 0;
+  const rI = P.r2l > 0 ? lI / (P.r2l / 100) : 0;
+  const k = P.real / 100;
+  return {cap, used, gI, lI, rI, gT: gI*k, lT: lI*k, rT: rI*k, pT: rI*k*(P.r2p/100), pI: rI*(P.r2p/100)};
+}
+
+function mmarket(P){
+  const percent = value => Math.min(100, Math.max(0, value)) / 100;
+  const tam = Math.max(0, P.pop);
+  const sam = tam * percent(P.young) * percent(P.catShare);
+  const som = sam * percent(P.capture);
+  return {tam, sam, som};
+}
+
+function unitCalc(P){
+  const leads = P.cpl > 0 ? P.mktBudget / P.cpl : 0;
+  const clients = leads * (P.ueCr / 100);
+  const cac = clients > 0 ? P.mktBudget / clients : 0;
+  const grossPerOrder = P.aov * (P.margin / 100);
+  const ltvRev = P.aov * P.repeatYr;
+  const ltvGross = grossPerOrder * P.repeatYr;
+  const ltvCac = cac > 0 ? ltvGross / cac : 0;
+  const revFirst = clients * P.aov;
+  const revLtv = clients * ltvRev;
+  const grossFirst = clients * grossPerOrder;
+  const grossLtv = clients * ltvGross;
+  const romiFirst = P.mktBudget > 0 ? ((grossFirst - P.mktBudget) / P.mktBudget) * 100 : 0;
+  const romiLtv = P.mktBudget > 0 ? ((grossLtv - P.mktBudget) / P.mktBudget) * 100 : 0;
+  const roasFirst = P.mktBudget > 0 ? revFirst / P.mktBudget : 0;
+  const roasLtv = P.mktBudget > 0 ? revLtv / P.mktBudget : 0;
+  const paybackOrders = grossPerOrder > 0 ? cac / grossPerOrder : 0;
+  const totalFixed = P.fixedCost + P.mktBudget;
+  const beClients = grossPerOrder > 0 ? totalFixed / grossPerOrder : 0;
+  const beRev = P.margin > 0 ? totalFixed / (P.margin / 100) : 0;
+  const netProfitFirst = grossFirst - totalFixed;
+  return {leads, clients, cac, grossPerOrder, ltvRev, ltvGross, ltvCac, revFirst, revLtv, grossFirst, grossLtv, romiFirst, romiLtv, roasFirst, roasLtv, paybackOrders, beClients, beRev, netProfitFirst, totalFixed};
+}
+
+function revDecomp(P){
+  const orders = P.revAov > 0 ? P.revGoal / P.revAov : 0;
+  const repeatOrders = orders * (P.revRepeatShare / 100);
+  const newOrders = orders - repeatOrders;
+  const repeatClients = P.revFreq > 0 ? repeatOrders / P.revFreq : 0;
+  const newClients = newOrders;
+  const leadsNeeded = P.revCrSale > 0 ? newClients / (P.revCrSale / 100) : 0;
+  const clicksNeeded = P.revCrLead > 0 ? leadsNeeded / (P.revCrLead / 100) : 0;
+  const imprNeeded = P.revCtr > 0 ? clicksNeeded / (P.revCtr / 100) : 0;
+  return {orders, repeatOrders, newOrders, repeatClients, newClients, leadsNeeded, clicksNeeded, imprNeeded};
+}
+
+function smmCalc(P){
+  const eng = P.smmLikes + P.smmComm + P.smmShares + P.smmSaves;
+  const er = P.smmSubs > 0 ? eng / P.smmSubs * 100 : 0;
+  const err = P.smmReach > 0 ? eng / P.smmReach * 100 : 0;
+  const shareRate = P.smmReach > 0 ? P.smmShares / P.smmReach * 100 : 0;
+  const saveRate = P.smmReach > 0 ? P.smmSaves / P.smmReach * 100 : 0;
+  const ctr = P.smmViews > 0 ? P.smmClicks / P.smmViews * 100 : 0;
+  const crClickLead = P.smmClicks > 0 ? P.smmLeads / P.smmClicks * 100 : 0;
+  const cpm = P.smmViews > 0 ? P.smmSpend / P.smmViews * 1000 : 0;
+  const cpc = P.smmClicks > 0 ? P.smmSpend / P.smmClicks : 0;
+  const cpl = P.smmLeads > 0 ? P.smmSpend / P.smmLeads : 0;
+  const cpv = P.smmViews > 0 ? P.smmSpend / P.smmViews : 0;
+  const kFactor = P.smmInvites * (P.smmRefCr / 100);
+  return {eng, er, err, shareRate, saveRate, ctr, crClickLead, cpm, cpc, cpl, cpv, kFactor};
+}
+
+function mixCalc(P){
+  const chs = [1,2,3,4].map(n => {
+    const name = P[`ch${n}Name`] || `Канал ${n}`;
+    const bud = P[`ch${n}Bud`] || 0;
+    const cpm = P[`ch${n}Cpm`] || 0;
+    const cpl = P[`ch${n}Cpl`] || 0;
+    const cr = P[`ch${n}Cr`] || 0;
+    const reach = cpm > 0 ? (bud / cpm) * 1000 : 0;
+    const leads = cpl > 0 ? bud / cpl : 0;
+    const clients = leads * (cr / 100);
+    const cac = clients > 0 ? bud / clients : 0;
+    const rev = clients * P.aov;
+    return {n, name, bud, cpm, cpl, cr, reach, leads, clients, cac, rev};
+  });
+  const tot = chs.reduce((a,c)=>({
+    bud: a.bud+c.bud, reach: a.reach+c.reach, leads: a.leads+c.leads, clients: a.clients+c.clients, rev: a.rev+c.rev
+  }), {bud:0, reach:0, leads:0, clients:0, rev:0});
+  tot.cac = tot.clients > 0 ? tot.bud / tot.clients : 0;
+  tot.cpl = tot.leads > 0 ? tot.bud / tot.leads : 0;
+  tot.roas = tot.bud > 0 ? tot.rev / tot.bud : 0;
+  return {chs, tot};
+}
+
+function slaCalc(P){
+  const lostLeads = P.slaLeads * (P.slaLossPct / 100);
+  const lostClients = lostLeads * (P.slaCr / 100);
+  const lostRevMonth = lostClients * P.slaAov;
+  const lostRevYear = lostRevMonth * 12;
+  const speedRatio = P.slaTarget > 0 ? P.slaNow / P.slaTarget : 0;
+  return {lostLeads, lostClients, lostRevMonth, lostRevYear, speedRatio};
+}
+
+/* ---------- декларативные KPI (100% JSON-конфигурируемые под любую нишу) ---------- */
+const DEFAULT_KPIS = [
+  {k:"reach", name:"Охват аккаунтов, 30 дней", tier:"key", mode:"mult", base:"reach", mult:1, why:"Сколько уникальных пользователей увидели контент за месяц. База воронки."},
+  {k:"views", name:"Просмотры (показы)", tier:"support", mode:"mult", base:"reach", mult:1.6, why:"Все контакты с повторами; растут пропорционально охвату и частоте."},
+  {k:"nonfollow", name:"Доля неподписчиков в охвате", tier:"key", mode:"threshold", fixed:"≥ 65%", unit:"%", op:">=", target:65, why:"Показывает выход контента на новую аудиторию."},
+  {k:"reels", name:"Средний охват одного ролика", tier:"support", mode:"mult", base:"reach", mult:0.0917, why:"Короткие видео дают основную долю органического охвата (~55% / 6 роликов)."},
+  {k:"shares", name:"Репосты («Поделились»)", tier:"key", mode:"mult", base:"reach", mult:0.012, why:"Прямой сигнал рекомендации друзьям и главный драйвер алгоритмов (1,2% от охвата)."},
+  {k:"saves", name:"Сохранения", tier:"support", mode:"mult", base:"reach", mult:0.008, why:"Отложенное намерение прийти/купить (0,8% от охвата)."},
+  {k:"profile", name:"Переходы в профиль / сайт", tier:"key", mode:"mult", base:"profile", mult:1, why:"Интерес к продукту, ценам и адресу."},
+  {k:"leads", name:"Лиды / целевые обращения", tier:"key", mode:"mult", base:"leads", mult:1, why:"Заявки, брони, звонки, переходы по маршруту и сообщения в директ."},
+  {k:"visits", name:"Новые клиенты из соцсетей", tier:"key", mode:"mult", base:"visits", mult:1, why:"Итог маркетинговой воронки."},
+  {k:"ugc", name:"Отметки бренда у клиентов (UGC)", tier:"support", mode:"mult", base:"visits", mult:0.12, why:"Органический охват по друзьям довольных клиентов (цель 12% от визитов)."},
+  {k:"dm", name:"Время ответа в директ / мессенджер", tier:"key", mode:"threshold", fixed:"≤ 15 мин", unit:"мин", op:"<=", target:15, why:"Быстрый ответ критичен для конверсии горячих заявок."},
+  {k:"cac", name:"CAC (стоимость клиента)", tier:"key", mode:"threshold", fixed:"≤ LTV/3", unit:CUR, op:"<=ltv3", why:"Должен быть минимум в 3 раза ниже валового LTV."},
+  {k:"romi", name:"ROMI маркетинга", tier:"key", mode:"threshold", fixed:"≥ 100%", unit:"%", op:">=", target:100, why:"Окупаемость вложений в продвижение по валовой прибыли."},
+  {k:"likes", name:"Лайки", tier:"vanity", mode:"mult", base:"reach", mult:0.035, why:"Метрика тщеславия: приятна, но напрямую выручку не гарантирует."},
+];
+const KPI_LIST = Array.isArray(MCFG.kpis) && MCFG.kpis.length ? MCFG.kpis : DEFAULT_KPIS;
+const TIERN = {key:"Ключевая", support:"Поддерживающая", vanity:"Не цель"};
+
+function evalKpi(m, c, P, u){
+  const baseVal = (kind, isIdeal) => {
+    if(kind==="reach") return isIdeal ? c.rI : c.rT;
+    if(kind==="profile") return isIdeal ? c.pI : c.pT;
+    if(kind==="leads") return isIdeal ? c.lI : c.lT;
+    if(kind==="visits") return isIdeal ? c.gI : c.gT;
+    return isIdeal ? c.rI : c.rT;
+  };
+  if(m.mode === "mult"){
+    const mult = m.mult ?? 1;
+    const tgtNum = baseVal(m.base, false) * mult;
+    const idlNum = baseVal(m.base, true) * mult;
+    return {tgtNum, tgtText: fmt(tgtNum), idlText: fmt(idlNum), isThreshold: false};
+  }
+  if(m.mode === "metric"){
+    const val = u[m.metric] ?? 0;
+    return {tgtNum: val, tgtText: fmt(val), idlText: "—", isThreshold: false};
+  }
+  return {tgtNum: null, tgtText: m.fixed || "—", idlText: m.fixed || "—", isThreshold: true};
+}
+
+function checkKpiThreshold(m, f, u){
+  if(m.op === ">=") return f >= (m.target ?? 0);
+  if(m.op === "<=") return f > 0 && f <= (m.target ?? 0);
+  if(m.op === "<=ltv3") return f > 0 && f <= (u.ltvGross / 3);
+  return true;
+}
+
+function niceMax(v){ const p = Math.pow(10, Math.floor(Math.log10(Math.max(1,v)))); const m = v/p; return ([1,1.2,1.5,2,2.5,3,4,5,6,8,10].find(x=>m<=x)||10)*p; }
+
+function seatChart(P){
+  const unitL = MCFG.unitLabel || "посадочных мест";
+  const W=640,H=240,ml=58,mr=64,mt=14,mb=34;
+  const base = Math.max(1, Math.round(P.seats));
+  const xs = [...new Set([1, 2, 3, 4, base, base + 1, base + 2])].sort((a,b)=>a-b);
+  const lo = Math.min(...xs, P.seats), hi = Math.max(...xs, P.seats);
+  const pts = xs.map(s=>({s, ...mcalc({...P, seats:s})})); const cur = mcalc(P);
+  const ymax = niceMax(Math.max(...pts.map(p=>p.rI), cur.rI)*1.05);
+  const X = s => ml + (s-lo)/Math.max(1, hi-lo)*(W-ml-mr), Y = v => mt + (1-v/ymax)*(H-mt-mb);
+  let g = "";
+  for(let i=0;i<=4;i++){ const v=ymax*i/4, y=Y(v); g += `<line x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/><text x="${ml-8}" y="${y+4}" text-anchor="end">${i?fmtK(v):0}</text>`; }
+  for(const s of xs) g += `<text x="${X(s)}" y="${H-12}" text-anchor="middle">${s}</text>`;
+  g += `<text x="${(ml+W-mr)/2}" y="${H}" text-anchor="middle">${esc(unitL)}</text>`;
+  const path = key => pts.map((p,i)=>`${i?"L":"M"}${X(p.s).toFixed(1)},${Y(p[key]).toFixed(1)}`).join("");
+  g += `<line x1="${X(P.seats)}" x2="${X(P.seats)}" y1="${mt}" y2="${H-mb}" stroke="var(--muted)" stroke-dasharray="3 4" stroke-width="1"/>`;
+  g += `<path d="${path("rI")}" fill="none" stroke="var(--s2)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  g += `<path d="${path("rT")}" fill="none" stroke="var(--s1)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const last = pts[pts.length-1];
+  g += `<text class="dl" x="${X(last.s)+8}" y="${Y(last.rI)+4}">Идеал</text><text class="dl" x="${X(last.s)+8}" y="${Y(last.rT)+4}">Цель</text>`;
+  g += `<circle cx="${X(P.seats)}" cy="${Y(cur.rI)}" r="5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/><circle cx="${X(P.seats)}" cy="${Y(cur.rT)}" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/>`;
+  for(const p of [...pts, {s:P.seats, ...cur}]) g += `<rect x="${X(p.s)-14}" y="${mt}" width="28" height="${H-mt-mb}" fill="transparent" tabindex="0" data-tip="${p.s} (${unitL}): цель ${fmtK(p.rT)}, идеал ${fmtK(p.rI)} охвата · ${fmt(p.gT)}–${fmt(p.gI)} клиентов"/>`;
+  return `<div class="legend"><span><i style="background:var(--s1)"></i>Цель (реалистично)</span><span><i style="background:var(--s2)"></i>Идеал</span><span>пунктир — сейчас ${P.seats}</span></div>
+  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Зависимость нужного охвата от объёма">${g}</svg>`;
+}
+
+function formatChart(T){
+  const rows = MCFG.formatMix || [
+    ["Reels / короткие видео (6/мес)",0.55,6,"на ролик"],
+    ["Карусели и посты (8/мес)",0.18,8,"на пост"],
+    ["Коллаборации, блогеры, PR",0.20,0,""],
+    ["Сторис и Telegram (12/мес)",0.07,12,"на выход"]
+  ];
+  const W=410,rowH=46,H=rows.length*rowH, max=Math.max(...rows.map(r=>r[1]),0.1);
+  let g="";
+  rows.forEach(([name,sh,n,u],i)=>{ const y=i*rowH, w=Math.max(4,(sh/max)*(W-170)), v=T*sh;
+    g += `<text x="0" y="${y+13}" style="fill:var(--ink)">${esc(name)}</text>
+    <path d="M0,${y+20}h${w-4}a4,4 0 0 1 4,4v8a4,4 0 0 1 -4,4h-${w-4}z" fill="var(--s1)"/>
+    <text class="dl" x="${w+8}" y="${y+33}">${fmtK(v)}${n?` · ≈${fmtK(v/n)} ${esc(u)}`:""}</text>
+    <rect x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent" tabindex="0" data-tip="${esc(name)}: ${Math.round(sh*100)}% = ${fmtK(v)}${n?`, ≈ ${fmtK(v/n)} ${esc(u)}`:""}"/>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Структура охвата по форматам">${g}</svg>`;
+}
+
+function marketChart(m){
+  const rows = [["Регистрации браков в Сербии", m.tam],["Подходящие пары в зоне работы", m.sam],["Сценарий привлечения / год", m.som]];
+  const W=430,rowH=44,H=rows.length*rowH, max=rows[0][1]||1; let g="";
+  rows.forEach(([name,v],i)=>{ const y=i*rowH, w=Math.max(4,(v/max)*(W-130));
+    g += `<text x="0" y="${y+13}" style="fill:var(--ink)">${esc(name)}</text>
+    <path d="M0,${y+19}h${w-4}a4,4 0 0 1 4,4v8a4,4 0 0 1 -4,4h-${w-4}z" fill="${i===rows.length-1?"var(--s2)":"var(--s1)"}"/>
+    <text class="dl" x="${w+8}" y="${y+32}">${fmt(v)}</text>
+    <rect x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent" tabindex="0" data-tip="${esc(name)}: ${fmt1(v)}"/>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Воронка рынка TAM-SAM-SOM">${g}</svg>`;
+}
+
+function breakevenChart(P, u){
+  const W=580,H=220,ml=66,mr=20,mt=14,mb=32;
+  const maxC = Math.max(Math.ceil(u.beClients*1.6), Math.ceil(u.clients*1.4), 4);
+  const maxY = niceMax(Math.max(maxC*P.aov, u.totalFixed + maxC*P.aov*(1-P.margin/100)) * 1.05);
+  const X = c => ml + (c/maxC)*(W-ml-mr), Y = v => mt + (1-v/maxY)*(H-mt-mb);
+  let g = "";
+  for(let i=0;i<=4;i++){ const v=maxY*i/4, y=Y(v); g += `<line x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/><text x="${ml-8}" y="${y+4}" text-anchor="end">${i?fmtK(v):0}</text>`; }
+  for(let i=0;i<=4;i++){ const c=Math.round(maxC*i/4); g += `<text x="${X(c)}" y="${H-10}" text-anchor="middle">${fmt(c)}</text>`; }
+  const varCost = c => u.totalFixed + c * P.aov * (1 - P.margin/100);
+  g += `<line x1="${X(0)}" y1="${Y(u.totalFixed)}" x2="${X(maxC)}" y2="${Y(varCost(maxC))}" stroke="var(--s2)" stroke-width="2.2"/>`;
+  g += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(maxC)}" y2="${Y(maxC*P.aov)}" stroke="var(--s3)" stroke-width="2.2"/>`;
+  if(u.beClients > 0 && u.beClients <= maxC){
+    const bx = X(u.beClients), by = Y(u.beRev);
+    g += `<line x1="${bx}" x2="${bx}" y1="${mt}" y2="${H-mb}" stroke="var(--muted)" stroke-dasharray="3 4"/>`;
+    g += `<circle cx="${bx}" cy="${by}" r="5.5" fill="var(--violet)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="Точка безубыточности: ${fmt(u.beClients)} клиентов · выручка ${fmtCurK(u.beRev)}"/>`;
+  }
+  const cx = Math.min(W-mr, X(u.clients)), cy = Y(u.revFirst);
+  g += `<circle cx="${cx}" cy="${cy}" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2" tabindex="0" data-tip="План 1-го касания: ${fmt(u.clients)} клиентов · выручка ${fmtCurK(u.revFirst)}"/>`;
+  return `<div class="legend"><span><i style="background:var(--s3)"></i>Выручка</span><span><i style="background:var(--s2)"></i>Общие затраты</span><span><i style="background:var(--violet)"></i>Безубыточность (${fmt(Math.ceil(u.beClients))} проекта)</span><span><i style="background:var(--s1)"></i>План (${fmt(u.clients)} кл.)</span></div>
+  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="График точки безубыточности">${g}</svg>`;
+}
+
+function mixChart(mx){
+  const colors = ["var(--s1)","var(--s2)","var(--s3)","var(--s4)"];
+  const W=440, rowH=44, H=mx.chs.length*rowH;
+  const maxC = Math.max(...mx.chs.map(c=>c.clients), 1);
+  let g = "";
+  mx.chs.forEach((c,i)=>{
+    const y = i*rowH, w = Math.max(4, (c.clients/maxC)*(W-175));
+    g += `<text x="0" y="${y+13}" style="fill:var(--ink)">${esc(c.name)}</text>
+    <path d="M0,${y+19}h${w-4}a4,4 0 0 1 4,4v8a4,4 0 0 1 -4,4h-${w-4}z" fill="${colors[i%4]}"/>
+    <text class="dl" x="${w+8}" y="${y+32}">${fmt(c.clients)} кл. · CAC ${fmtCur(c.cac)}</text>
+    <rect x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent" tabindex="0" data-tip="${esc(c.name)}: бюджет ${fmtCur(c.bud)} → ${fmt(c.leads)} лидов → ${fmt(c.clients)} клиентов (выручка ${fmtCurK(c.rev)})"/>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Вклад каналов в привлечение клиентов">${g}</svg>`;
+}
+
+function bdg(ok, mid, txt){ return `<span class="badge ${ok?"ok":mid?"mid":"low"}">${txt}</span>`; }
+function stepBox(title,t,i){ return `<div class="fstep"><small>${title}</small><b>${fmt(t)}</b>${i!=null?`<div class="ideal">идеал ${fmt(i)}</div>`:""}</div>`; }
+const arrow = txt => `<div class="farrow">${txt}</div>`;
+
+/* Генераторы только выходных блоков (для плавного zero-jump обновления без пересоздания input) */
+function calcOutputs(P, st){
+  const c = mcalc(P), mk = mmarket(P, c), u = unitCalc(P), rv = revDecomp(P), sm = smmCalc(P), mx = mixCalc(P), sl = slaCalc(P);
+  const ltvTone = u.ltvCac >= 3 ? "good" : u.ltvCac >= 1.5 ? "warn" : "bad";
+  const ltvTxt = u.ltvCac >= 3 ? "✓ здоровая модель (≥ 3×)" : u.ltvCac >= 1.5 ? "◐ зона риска (1,5–3×)" : "✕ убыточно (< 1,5×)";
+  const romiTone = u.romiLtv >= 100 ? "good" : u.romiLtv >= 0 ? "warn" : "bad";
+
+  const kpiCells = {};
+  for(const m of KPI_LIST){
+    const ev = evalKpi(m, c, P, u);
+    const fv = st.facts[m.k] ?? "", f = num(fv);
+    let prog = `<span class="muted">—</span>`;
+    if(fv !== "" && !ev.isThreshold && ev.tgtNum){
+      const pct = f / ev.tgtNum * 100;
+      const cls = pct>=100?"ok":pct>=50?"mid":"low";
+      prog = `<div class="prog" role="img" aria-label="${Math.round(pct)}% цели"><i style="width:${Math.min(100,pct)}%;background:var(--${cls==="ok"?"leaf":cls==="mid"?"ochre":"danger"})"></i></div><span class="st-${cls}">${cls==="ok"?"✓ цель":cls==="mid"?"◐ в пути":"✕ мало"} · ${Math.round(pct)}%</span>`;
+    } else if(fv !== "" && ev.isThreshold){
+      const ok = checkKpiThreshold(m, f, u);
+      prog = `<span class="st-${ok?"ok":"low"}">${ok?"✓ в норме":"✕ хуже нормы"}</span>`;
+    }
+    kpiCells[m.k] = {tgt: ev.tgtText, idl: ev.idlText, prog};
+  }
+
+  return {
+    c, mk, u, rv, sm, mx, sl, kpiCells,
+    funnel_formula: `${fmt(P.seats)} проекта/мес × ${P.load}% = <b>${fmt1(c.used)}</b> проекта/мес → ${P.share}% из соцсетей = <b>${fmt(c.gI)}</b> клиентов → ÷ ${P.l2v}% = <b>${fmt(c.lI)}</b> лидов → ÷ ${P.r2l}% = <b>${fmt(c.rI)}</b> охвата (идеал). Реалистичная цель (${P.real}%): <b>${fmt(c.rT)}</b>.`,
+    funnel_kpis: `
+      <div class="kpi main"><div class="lab">Охват-цель в месяц</div><b>${fmtK(c.rT)}</b><small>идеал ${fmtK(c.rI)}</small></div>
+      <div class="kpi"><div class="lab">Лидов в месяц</div><b>${fmt(c.lT)}</b><small>≈ ${fmt1(c.lT/Math.max(1,P.days))} в день · идеал ${fmt(c.lI)}</small></div>
+      <div class="kpi"><div class="lab">Новых клиентов</div><b>${fmt(c.gT)}</b><small>≈ ${fmt1(c.gT/Math.max(1,P.days))} в день · идеал ${fmt(c.gI)}</small></div>
+      <div class="kpi"><div class="lab">Репостов в месяц</div><b>${fmt(c.rT*0.012)}</b><small>сигнал рекомендации (1,2%)</small></div>`,
+    funnel_steps: `${stepBox("Охват",c.rT,c.rI)}${arrow(fmt1(P.r2p)+"%")}${stepBox("Профиль / сайт",c.pT,c.pI)}${arrow((P.r2p>0?(P.r2l/P.r2p*100):0).toFixed(0)+"%")}${stepBox("Лиды",c.lT,c.lI)}${arrow(P.l2v+"%")}${stepBox("Клиенты",c.gT,c.gI)}`,
+    seat_chart: seatChart(P),
+    format_chart: formatChart(c.rT),
+    unit_kpis: `
+      <div class="mgrid">
+        <div class="kpi"><div class="lab">CAC (привлечение)</div><b>${fmtCur(u.cac)}</b><small>из ${fmt(u.leads)} лидов → ${fmt(u.clients)} кл.</small></div>
+        <div class="kpi"><div class="lab">Валовый LTV</div><b>${fmtCur(u.ltvGross)}</b><small>выручка LTV: ${fmtCur(u.ltvRev)}</small></div>
+        <div class="kpi ${ltvTone}"><div class="lab">LTV / CAC</div><b>${fmt1(u.ltvCac)}×</b><small>${ltvTxt}</small></div>
+        <div class="kpi ${romiTone}"><div class="lab">ROMI (по LTV)</div><b>${fmt(u.romiLtv)}%</b><small>1-й проект: ${fmt(u.romiFirst)}% · ROAS ${fmt1(u.roasLtv)}×</small></div>
+      </div>
+      <div class="mgrid">
+        <div class="kpi"><div class="lab">Окупаемость CAC</div><b>${fmt1(u.paybackOrders)}</b><small>заказов для возврата CAC</small></div>
+        <div class="kpi"><div class="lab">Точка безубыточности</div><b>${fmt(Math.ceil(u.beClients))} проекта</b><small>выручка ${fmtCurK(u.beRev)}/мес</small></div>
+        <div class="kpi"><div class="lab">Выручка 1-го касания</div><b>${fmtCurK(u.revFirst)}</b><small>валовая: ${fmtCurK(u.grossFirst)}</small></div>
+        <div class="kpi ${u.netProfitFirst>=0?"good":"warn"}"><div class="lab">Баланс (1-й проект vs фикс)</div><b>${fmtCurK(u.netProfitFirst)}</b><small>покрытие фикс+марк (${fmtCurK(u.totalFixed)})</small></div>
+      </div>`,
+    be_chart: breakevenChart(P, u),
+    unit_formula: `<b>Формулы:</b> CAC = Бюджет ÷ Клиенты = ${fmtCur(u.cac)} · Валовый LTV = Чек (${fmtCur(P.aov)}) × Маржа (${P.margin}%) × ${P.repeatYr} заказов = <b>${fmtCur(u.ltvGross)}</b> · ROMI (LTV) = (Валовая прибыль LTV − Бюджет) ÷ Бюджет = <b>${fmt(u.romiLtv)}%</b> · Точка безубыточности = (${fmtCurK(P.fixedCost)} + ${fmtCurK(P.mktBudget)}) ÷ ${fmtCur(u.grossPerOrder)} маржи с чека = <b>${fmt1(u.beClients)} проекта</b>.`,
+    rev_out: `
+      <div class="funnel" style="margin-top:14px">
+        ${stepBox("Нужно показов", rv.imprNeeded, null)}${arrow(fmt1(P.revCtr)+"%")}
+        ${stepBox("Нужно кликов", rv.clicksNeeded, null)}${arrow(fmt1(P.revCrLead)+"%")}
+        ${stepBox("Нужно лидов", rv.leadsNeeded, null)}${arrow(P.revCrSale+"%")}
+        ${stepBox("Новых клиентов", rv.newClients, null)}
+      </div>
+      <div class="mgrid">
+        <div class="kpi main"><div class="lab">Всего чеков в месяц</div><b>${fmt(rv.orders)}</b><small>≈ ${fmt1(rv.orders/30)} чеков в день</small></div>
+        <div class="kpi"><div class="lab">Повторных чеков</div><b>${fmt(rv.repeatOrders)}</b><small>обеспечат ≈ ${fmt(rv.repeatClients)} постоянных клиентов</small></div>
+        <div class="kpi"><div class="lab">Новых клиентов</div><b>${fmt(rv.newClients)}</b><small>≈ ${fmt1(rv.newClients/30)} в день</small></div>
+        <div class="kpi"><div class="lab">Лидов в день</div><b>${fmt1(rv.leadsNeeded/30)}</b><small>${fmt(rv.leadsNeeded)} лидов в месяц</small></div>
+      </div>
+      <div class="formula"><b>Декомпозиция:</b> ${fmtCurK(P.revGoal)} ÷ ${fmtCur(P.revAov)} = <b>${fmt(rv.orders)} чеков</b> (${fmt(rv.repeatOrders)} повторных + <b>${fmt(rv.newOrders)} новых</b>) → ÷ ${P.revCrSale}% = <b>${fmt(rv.leadsNeeded)} лидов</b> → ÷ ${P.revCrLead}% = <b>${fmt(rv.clicksNeeded)} кликов</b> → ÷ ${P.revCtr}% = <b>${fmtK(rv.imprNeeded)} показов</b>.</div>`,
+    smm_out: `
+      <div class="kpi"><div class="lab">ER (по подписчикам)</div><b>${fmt2(sm.er)}%</b><small>${fmt(sm.eng)} реакций</small></div>
+      <div class="kpi main"><div class="lab">ERR (по охвату)</div><b>${fmt2(sm.err)}%</b><small>реальное вовлечение</small></div>
+      <div class="kpi"><div class="lab">Share Rate (репосты)</div><b>${fmt2(sm.shareRate)}%</b><small>доля репостов от охвата</small></div>
+      <div class="kpi"><div class="lab">Save Rate (сохранения)</div><b>${fmt2(sm.saveRate)}%</b><small>доля сохранений от охвата</small></div>
+      <div class="kpi"><div class="lab">CTR (кликабельность)</div><b>${fmt2(sm.ctr)}%</b><small>клик→лид: ${fmt1(sm.crClickLead)}%</small></div>
+      <div class="kpi"><div class="lab">CPM (1 000 показов)</div><b>${fmtCur(sm.cpm)}</b><small>CPV: ${fmt2(sm.cpv)} ${CUR}</small></div>
+      <div class="kpi"><div class="lab">CPC (цена клика)</div><b>${fmtCur(sm.cpc)}</b><small>${fmt(P.smmClicks)} кликов</small></div>
+      <div class="kpi"><div class="lab">CPL & Виральность (K)</div><b>${fmtCur(sm.cpl)}</b><small>K-factor = ${fmt2(sm.kFactor)}</small></div>`,
+    market_chart: marketChart(mk),
+    market_kpis: `
+      <div class="kpi"><div class="lab">Браки в Сербии · год</div><b>${fmt(mk.tam)}</b><small>Исходный ориентир</small></div>
+      <div class="kpi"><div class="lab">Подходящие пары · год</div><b>${fmt(mk.sam)}</b><small>По сценарию охвата географии и формата</small></div>
+      <div class="kpi main"><div class="lab">Привлечённые проекты · год</div><b>${fmt1(mk.som)}</b><small>Разброс зависит от трёх допущений</small></div>`,
+    market_formula: `<b>Расчёт:</b> ${fmt(mk.tam)} браков × ${P.young}% в зоне работы × ${P.catShare}% подходящих форматов × ${P.capture}% привлечения = <b>${fmt1(mk.som)} проектов в год</b>.`,
+    mix_chart: mixChart(mx),
+    mix_formula: `Суммарный прогноз: бюджет <b>${fmtCur(mx.tot.bud)}</b> → охват <b>${fmtK(mx.tot.reach)}</b> → <b>${fmt(mx.tot.leads)}</b> лидов → <b>${fmt(mx.tot.clients)}</b> клиентов → выручка 1-го проекта <b>${fmtCurK(mx.tot.rev)}</b> (ROAS <b>${fmt1(mx.tot.roas)}×</b>).`,
+    sla_out: `
+      <div class="mgrid c2" style="margin-top:14px">
+        <div class="kpi bad"><div class="lab">Оценка потерь за месяц</div><b>${fmtCurK(sl.lostRevMonth)}</b><small>${fmt(sl.lostLeads)} лидов → ${fmt(sl.lostClients)} клиентов</small></div>
+        <div class="kpi bad"><div class="lab">Оценка потерь за год</div><b>${fmtCurK(sl.lostRevYear)}</b><small>ответ медленнее нормы в ${fmt1(sl.speedRatio)}×</small></div>
+      </div>
+      <div class="formula">Сокращение времени ответа с <b>${P.slaNow} мин</b> до <b>${P.slaTarget} мин</b> в этом сценарии соответствует <b>${fmt(sl.lostClients)} клиентов/мес</b> и <b>${fmtCurK(sl.lostRevYear)}/год</b> при заданной доле потерь и конверсии.</div>`
+  };
+}
+
+/* Точечное обновление только результатов без пересоздания input (Zero-Jump UX) */
+function refreshMetricsOutputs(){
+  const st = mState(), P = st.params, O = calcOutputs(P, st);
+  const set = (sel, html) => { const el = document.querySelector(`[data-out="${sel}"]`); if(el) el.innerHTML = html; };
+  set("funnel_formula", O.funnel_formula);
+  set("funnel_kpis", O.funnel_kpis);
+  set("funnel_steps", O.funnel_steps);
+  set("seat_chart", O.seat_chart);
+  set("format_chart", O.format_chart);
+  set("unit_kpis", O.unit_kpis);
+  set("be_chart", O.be_chart);
+  set("unit_formula", O.unit_formula);
+  set("rev_out", O.rev_out);
+  set("smm_out", O.smm_out);
+  set("market_chart", O.market_chart);
+  set("market_kpis", O.market_kpis);
+  set("market_formula", O.market_formula);
+  set("mix_chart", O.mix_chart);
+  set("mix_formula", O.mix_formula);
+  set("sla_out", O.sla_out);
+  // Обновить ячейки таблицы медиамикса
+  O.mx.chs.forEach(ch => {
+    set(`mix_cl_${ch.n}`, fmt(ch.clients));
+    set(`mix_cac_${ch.n}`, fmtCur(ch.cac));
+  });
+  set("mix_tot_bud", fmtCur(O.mx.tot.bud));
+  set("mix_tot_cpl", fmtCur(O.mx.tot.cpl));
+  set("mix_tot_cl", fmt(O.mx.tot.clients));
+  set("mix_tot_cac", fmtCur(O.mx.tot.cac));
+  // Обновить ячейки таблицы KPI
+  for(const m of KPI_LIST){
+    const cell = O.kpiCells[m.k];
+    set(`kpi_tgt_${m.k}`, cell.tgt);
+    set(`kpi_idl_${m.k}`, cell.idl);
+    set(`kpi_prog_${m.k}`, cell.prog);
+  }
+  // Обновить состояние кнопок пресетов мест
+  document.querySelectorAll("[data-seats]").forEach(btn => btn.setAttribute("aria-pressed", String(+btn.dataset.seats === P.seats)));
+  // Синхронизировать связанные input (не трогая активный)
+  const active = document.activeElement;
+  ["aov","revAov","slaAov","mktBudget"].forEach(k => {
+    const el = document.getElementById("m_"+k);
+    if(el && el !== active && num(el.value) !== P[k]) el.value = P[k];
+  });
+}
+
+function renderMetrics(sec){
+  const st = mState(), P = st.params, O = calcOutputs(P, st);
+  const inp = (k,lab,step,unit) => `<div><label for="m_${k}">${lab}</label><input class="minp" id="m_${k}" type="number" inputmode="decimal" step="${step}" min="0" data-m="${k}" value="${esc(P[k])}">${unit?`<span class="hint">${unit}</span>`:""}</div>`;
+  const show = id => calcTab === "all" || calcTab === id;
+
+  const TABS = [
+    ["all","Все калькуляторы (7)"],
+    ["funnel","1. Воронка"],
+    ["unit","2. Юнит-экономика"],
+    ["revenue","3. Декомпозиция выручки"],
+    ["smm","4. SMM и реклама"],
+    ["market","5. Рынок TAM/SAM/SOM"],
+    ["mix","6. Медиамикс и SLA"],
+    ["kpi","7. Таблица KPI"]
+  ];
+
+  const unitL = MCFG.unitLabel || "посадочных мест";
+  const presets = MCFG.seatPresets || [30, 48, 70];
+  const blockFunnel = show("funnel") ? `
+  <section class="panel" aria-labelledby="m_p">
+    <h2 id="m_p">1. Калькулятор обратной воронки и пропускной способности</h2>
+    <span class="hint">Считает необходимый охват и лиды от физической мощности бизнеса. Измените любой параметр — всё пересчитается плавно и мгновенно.</span>
+    <div class="params">
+      <div class="pwide"><label>${esc(MCFG.unitTitle || "Мощность ("+unitL+")")}</label><div class="seg">${presets.map(n=>`<button type="button" data-seats="${n}" aria-pressed="${P.seats===n}">${n}</button>`).join("")}<input class="minp" id="m_seats" type="number" min="1" step="1" data-m="seats" value="${esc(P.seats)}"></div></div>
+
+      ${inp("days","Рабочих дней в месяц","1","обычно 22–30")}
+      ${inp("load","Целевая загрузка, %","1","средняя за месяц")}
+      ${inp("share","Доля новых из соцсетей, %","1","от всех визитов/заказов")}
+      ${inp("r2p","Охват → профиль/сайт, %","0.1","сценарная доля переходов")}
+      ${inp("r2l","Охват → лид, %","0.1","сценарная доля заявок")}
+      ${inp("l2v","Лид → клиент, %","1","конверсия обработки")}
+      ${inp("real","Реалистично от идеала, %","1","цель = идеал × %")}
+    </div>
+    <div class="formula" data-out="funnel_formula">${O.funnel_formula}</div>
+  </section>
+  <div class="mgrid" data-out="funnel_kpis">${O.funnel_kpis}</div>
+  <section class="panel">
+    <h2>Воронка привлечения на месяц</h2><span class="hint">Крупно — реалистичная цель, ниже — идеальный сценарий.</span>
+    <div class="funnel" data-out="funnel_steps">${O.funnel_steps}</div>
+  </section>
+  <div class="mrow">
+    <section class="panel chart"><h2>Чувствительность охвата к масштабу</h2><span class="hint">Наведите на точку для деталей.</span><div data-out="seat_chart">${O.seat_chart}</div></section>
+    <section class="panel chart"><h2>Из чего складывается охват-цель</h2><span class="hint">Распределение органического и PR-охвата по форматам.</span><div data-out="format_chart">${O.format_chart}</div></section>
+  </div>` : "";
+
+  const blockUnit = show("unit") ? `
+  <section class="panel">
+    <h2>2. Калькулятор юнит-экономики (CAC, LTV, ROMI, ROAS, точка безубыточности)</h2>
+    <span class="hint">Проверяет окупаемость маркетинга с первой покупки и на горизонте повторных визитов (LTV), а также порог рентабельности.</span>
+    <div class="params">
+      ${inp("aov","Средний чек (AOV), "+CUR,"50","средняя сумма заказа")}
+      ${inp("margin","Валовая маржа, %","1","после себестоимости")}
+      ${inp("repeatYr","Покупок за год (LTV)","0.5","среднее число визитов/заказов")}
+      ${inp("mktBudget","Бюджет маркетинга/мес, "+CUR,"5000","реклама + продакшн/агентство")}
+      ${inp("fixedCost","Постоянные расходы/мес, "+CUR,"10000","аренда, ФОТ, налоги")}
+      ${inp("cpl","Цена лида (CPL), "+CUR,"10","средняя по каналам")}
+      ${inp("ueCr","Конверсия лид→оплата, %","1","доля дошедших до кассы")}
+    </div>
+    <div data-out="unit_kpis">${O.unit_kpis}</div>
+    <div class="chart" style="margin-top:14px" data-out="be_chart">${O.be_chart}</div>
+    <div class="formula" data-out="unit_formula">${O.unit_formula}</div>
+  </section>` : "";
+
+  const blockRevenue = show("revenue") ? `
+  <section class="panel">
+    <h2>3. Калькулятор декомпозиции выручки (обратный расчёт от цели)</h2>
+    <span class="hint">Задайте финансовую цель на месяц — пульт разложит её до нужного числа повторных клиентов, новых лидов, кликов и показов.</span>
+    <div class="params">
+      ${inp("revGoal","Цель по выручке/мес, "+CUR,"50000","желаемый оборот")}
+      ${inp("revAov","Средний чек, "+CUR,"50","гонорар за проект")}
+      ${inp("revRepeatShare","Доля повторных чеков, %","1","повторные клиенты")}
+      ${inp("revFreq","Частота повторных/мес","0.1","заказов на повторного клиента")}
+      ${inp("revCtr","CTR рекламы/контента, %","0.1","клики / показы")}
+      ${inp("revCrLead","CR клик → лид, %","0.5","конверсия сайта/профиля")}
+      ${inp("revCrSale","CR лид → оплата, %","1","конверсия продаж")}
+    </div>
+    <div data-out="rev_out">${O.rev_out}</div>
+  </section>` : "";
+
+  const blockSmm = show("smm") ? `
+  <section class="panel">
+    <h2>4. Калькулятор SMM, контента и рекламы (ER, ERR, CTR, CPM, CPC, CPL, K-factor)</h2>
+    <span class="hint">Введите статистику публикации или кампании — получите все ключевые метрики эффективности для сравнения собственных кампаний.</span>
+    <div class="params">
+      ${inp("smmSubs","Подписчиков","100","текущая база")}
+      ${inp("smmReach","Охват (уник.)","100","за пост или кампанию")}
+      ${inp("smmViews","Просмотры / показы","100","всего показов")}
+      ${inp("smmLikes","Лайки","5","реакции")}
+      ${inp("smmComm","Комментарии","1","обсуждения")}
+      ${inp("smmShares","Репосты","1","пересылки")}
+      ${inp("smmSaves","Сохранения","1","в закладки")}
+      ${inp("smmClicks","Клики / переходы","5","ссылка, маршрут, профиль")}
+      ${inp("smmLeads","Лиды / заявки","1","целевые обращения")}
+      ${inp("smmSpend","Расходы, "+CUR,"500","бюджет на контент/рекламу")}
+      ${inp("smmInvites","Приглашений от 1 кл.","0.1","для расчёта K-factor")}
+      ${inp("smmRefCr","Конверсия реферала, %","1","приходят по рекомендации")}
+    </div>
+    <div class="mgrid" data-out="smm_out">${O.smm_out}</div>
+  </section>` : "";
+
+  const blockMarket = show("market") ? `
+  <section class="panel">
+    <h2>5. Сценарий размера свадебного рынка</h2>
+    <p class="hint">Стартовый ориентир — 29 402 регистрации брака в Сербии в 2025 году. Это статистика регистраций. География, доля подходящих пар и доля привлечения заданы для проверки. <a href="https://www.stat.gov.rs/en-us/oblasti/stanovnistvo/zakljuceni-i-razvedeni-brakovi/" target="_blank" rel="noopener">Статистическое управление Сербии ↗</a></p>
+    <div class="params">
+      ${inp("pop","Регистрации браков за год","1","исходный ориентир")}
+      ${inp("young","Доля выбранной географии, %","1","гипотеза")}
+      ${inp("catShare","Доля подходящих форматов, %","1","гипотеза")}
+      ${inp("capture","Доля привлечения, %","0.1","гипотеза")}
+    </div>
+    <div class="mrow"><div class="chart" data-out="market_chart">${O.market_chart}</div><div class="mgrid c2" data-out="market_kpis">${O.market_kpis}</div></div>
+    <div class="formula" data-out="market_formula">${O.market_formula}</div>
+  </section>` : "";
+
+  const blockMix = show("mix") ? `
+  <section class="panel">
+    <h2>6А. Калькулятор бюджета и медиамикса</h2>
+    <span class="hint">Распределите бюджет между каналами — пульт рассчитает суммарный охват, лиды, клиентов и средний CAC.</span>
+    <div class="tbl"><table class="mix-tbl"><thead><tr><th>Канал</th><th>Бюджет, ${CUR}</th><th>CPM</th><th>CPL</th><th>CR %</th><th>Клиенты</th><th>CAC</th></tr></thead><tbody>
+      ${O.mx.chs.map(ch=>`<tr>
+        <td>${esc(ch.name)}</td>
+        <td><input class="minp" id="m_ch${ch.n}Bud" type="number" step="5000" min="0" data-m="ch${ch.n}Bud" value="${ch.bud}"></td>
+        <td><input class="minp" id="m_ch${ch.n}Cpm" type="number" step="10" min="1" data-m="ch${ch.n}Cpm" value="${ch.cpm}"></td>
+        <td><input class="minp" id="m_ch${ch.n}Cpl" type="number" step="10" min="1" data-m="ch${ch.n}Cpl" value="${ch.cpl}"></td>
+        <td><input class="minp" id="m_ch${ch.n}Cr" type="number" step="1" min="0" data-m="ch${ch.n}Cr" value="${ch.cr}"></td>
+        <td class="num" data-out="mix_cl_${ch.n}">${fmt(ch.clients)}</td>
+        <td class="num" data-out="mix_cac_${ch.n}">${fmtCur(ch.cac)}</td>
+      </tr>`).join("")}
+      <tr style="background:var(--sunk);font-weight:700">
+        <td>ИТОГО</td><td data-out="mix_tot_bud">${fmtCur(O.mx.tot.bud)}</td><td>—</td><td data-out="mix_tot_cpl">${fmtCur(O.mx.tot.cpl)}</td><td>—</td><td data-out="mix_tot_cl">${fmt(O.mx.tot.clients)}</td><td data-out="mix_tot_cac">${fmtCur(O.mx.tot.cac)}</td>
+      </tr>
+    </tbody></table></div>
+    <div class="mrow" style="margin-top:12px">
+      <div class="chart" data-out="mix_chart">${O.mix_chart}</div>
+      <div class="formula" style="margin-top:0;align-self:center" data-out="mix_formula">${O.mix_formula}</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>6Б. Калькулятор потерь от медленного ответа (SLA)</h2>
+    <span class="hint">Показывает цену промедления в директе, мессенджерах и по телефону.</span>
+    <div class="params">
+      ${inp("slaLeads","Входящих лидов / мес","10","директ + мессенджеры + звонки")}
+      ${inp("slaNow","Текущее время ответа, мин","5","факт сегодня")}
+      ${inp("slaTarget","Целевой SLA, мин","1","стандарт команды")}
+      ${inp("slaLossPct","Потеря лидов при задержке, %","1","уходят к конкурентам")}
+      ${inp("slaCr","Конверсия спасённых, %","1","если ответить вовремя")}
+      ${inp("slaAov","Средний чек, "+CUR,"50","ценность 1 клиента")}
+    </div>
+    <div data-out="sla_out">${O.sla_out}</div>
+  </section>` : "";
+
+  const rows = KPI_LIST.map(m=>{
+    const cell = O.kpiCells[m.k];
+    const fv = st.facts[m.k] ?? "";
+    return `<tr><td>${esc(m.name)}<div class="hint">${esc(m.why)}</div></td><td><span class="tier ${m.tier}">${TIERN[m.tier]}</span></td><td class="num" data-out="kpi_tgt_${m.k}">${cell.tgt}</td><td class="num muted" data-out="kpi_idl_${m.k}">${cell.idl}</td>
+      <td><input class="minp" id="fact_${m.k}" type="number" inputmode="decimal" min="0" data-fact="${m.k}" value="${esc(fv)}" placeholder="${m.unit||"факт"}"></td><td data-out="kpi_prog_${m.k}">${cell.prog}</td></tr>`;
+  }).join("");
+  const byTier = t => KPI_LIST.filter(m=>m.tier===t).map(m=>`<li>${esc(m.name)}</li>`).join("");
+  const notes = MCFG.notes || [
+    "Все допущения конверсий заменяются фактическими данными через 30 дней после старта.",
+    "Трафик без учёта источника в CRM/на точке не позволяет точно считать CAC и ROMI.",
+    "Решения принимаются только по ключевым метрикам; поддерживающие объясняют динамику."
+  ];
+
+  const blockKpi = show("kpi") ? `
+  <section class="panel">
+    <h2>7. Сводная таблица KPI: План / Идеал / Факт</h2>
+    <span class="hint">Вносите фактические значения за период — статус и прогресс-бары пересчитаются автоматически. Период: <input class="minp" id="m_period" data-period="1" style="width:248px;max-width:100%;display:inline-block" value="${esc(st.period||"")}" placeholder="например, 01.12–31.12"></span>
+    <div class="tbl"><table class="mtable"><thead><tr><th>Метрика</th><th>Важность</th><th>Цель</th><th>Идеал</th><th>Факт</th><th>Выполнение</th></tr></thead><tbody>${rows}</tbody></table></div>
+  </section>
+  <div class="mcols">
+    <section class="panel"><h2>Ключевые — по ним решаем</h2><ul>${byTier("key")}</ul></section>
+    <section class="panel"><h2>Поддерживающие — объясняют почему</h2><ul>${byTier("support")}</ul></section>
+    <section class="panel"><h2>Не цель (Vanity)</h2><ul>${byTier("vanity")}<li>Число подписчиков как самоцель</li></ul><p class="hint">Фиксируем для контекста, но не оцениваем по ним результат.</p></section>
+  </div>
+  <section class="panel"><h2>Что важно помнить</h2><ul>${notes.map(n=>`<li>${inline(esc(n))}</li>`).join("")}</ul></section>` : "";
+
+  return `<div class="eyebrow" style="color:var(--violet)">${esc(sec.nav)}</div>
+  <div class="head"><h1>${esc(sec.label)}</h1></div>
+  <div class="intro"><p><strong>Сценарий для обсуждения.</strong> Пример проверяет, окупится ли запуск при гонораре €2 500 за проект и двух проектах в месяц. Сценарные цены и конверсии — гипотезы. Гонорар учитывается отдельно от бюджета клиента. Колонка «Факт» заполняется после появления локальных данных.</p></div>
+  <div class="calc-controls">
+    <div class="scen-bar">
+      <span class="lab">Сценарий:</span>
+      <button type="button" class="sbtn" data-scen="pess" aria-pressed="${activeScenario==="pess"}">📉 Пессимистичный</button>
+      <button type="button" class="sbtn" data-scen="base" aria-pressed="${activeScenario==="base"}">⚖ Базовый</button>
+      <button type="button" class="sbtn" data-scen="opt" aria-pressed="${activeScenario==="opt"}">🚀 Оптимистичный</button>
+    </div>
+    <label class="sync-toggle" title="Автоматически синхронизировать средний чек и бюджет маркетинга между калькуляторами">
+      <input type="checkbox" id="chkSync" ${syncCalc?"checked":""}>
+      <span>🔗 Связать чек и бюджет</span>
+    </label>
+  </div>
+  <div class="ctabs" role="tablist">${TABS.map(([id,lab])=>`<button type="button" class="ctab" role="tab" data-ctab="${id}" aria-selected="${calcTab===id}">${esc(lab)}</button>`).join("")}</div>
+  ${blockFunnel}${blockUnit}${blockRevenue}${blockSmm}${blockMarket}${blockMix}${blockKpi}`;
+}
+
+/* ---------- контент-план таблицей ---------- */
+const PTONE_CLASSES = ["pa","pb","pc","pd","pe"];
+const pToneMap = Object.fromEntries((CFG.teamMembers||[]).map((m,idx)=>[m, PTONE_CLASSES[idx % PTONE_CLASSES.length]]));
+function cellSel(i, name, opts, toneFn){
+  const v = i[name]||"", t = toneFn(v);
+  if(!canWrite) return v ? `<span class="chipv ${t}">${esc(v)}</span>` : `<span class="muted">—</span>`;
+  return `<select class="chipv ${t}" data-inline="${i.id}" data-field="${name}" aria-label="${esc(FIELD[name])}: ${esc(i.title||"")}"><option value=""></option>${opts.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
+}
+function renderPlan(sec, list, all){
+  const filtered = filter.status!=="all" || !!filter.q.trim();
+  const byDay = new Map(); for(const i of list){ const k=i.date||""; if(!byDay.has(k)) byDay.set(k,[]); byDay.get(k).push(i); }
+  const dates = all.map(i=>i.date).filter(Boolean).sort();
+  const od = pages.project?.openDate || "";
+  let start = parseD(sec.from) || parseD(dates[0]) || today();
+  if(dates[0] && parseD(dates[0])<start) start = parseD(dates[0]);
+  let end = parseD([dates[dates.length-1], od].filter(Boolean).sort().pop()) || start;
+  if(end<start) end = new Date(start);
+  end.setDate(end.getDate()+2);
+  const fTone = v => /reels|рилс|видео/i.test(v)?"fa":/карус|гайд/i.test(v)?"fb":/сторис|tg|telegram/i.test(v)?"fc":v?"fd":"";
+  const sTone = v => "s"+Math.max(0,sec.statuses.indexOf(v||sec.statuses[0]));
+  const pTone = v => pToneMap[v]||(v?"pd":"");
+  const t0 = iso(today()); let rows = "";
+  const dateCell = (k,d) => `<td class="pd-date">${d?`<b>${d.getDate()}</b> ${MONTHS[d.getMonth()]}<small>${WD[d.getDay()]}${k===od?" · запуск":""}${k===t0?" · сегодня":""}</small>`:"<b>—</b><small>без даты</small>"}</td>`;
+  const rowCls = (k,d) => [k===t0?"today":"", d&&(d.getDay()===0||d.getDay()===6)?"we":"", k===od?"open":""].join(" ");
+  const itemRow = (k,d,i) => `<tr class="${rowCls(k,d)}">${dateCell(k,d)}
+    <td class="pd-topic">${canWrite?`<button type="button" class="linkish" data-edit="${i.id}">${esc(i.title||"Без темы")}</button>`:esc(i.title||"Без темы")}</td>
+    <td>${cellSel(i,"format",sec.opts.format,fTone)}</td>
+    <td class="pd-com">${i.comment?inline(esc(i.comment)):""}${safeLink(i.link)?` <a href="${esc(safeLink(i.link))}" target="_blank" rel="noopener">ссылка ↗</a>`:""}</td>
+    <td class="pd-com">${i.effect?esc(i.effect):""}</td>
+    <td>${cellSel(i,"status",sec.statuses,sTone)}</td>
+    <td>${cellSel(i,"owner",sec.opts.owner,pTone)}</td>
+    <td>${cellSel(i,"author",sec.opts.author,pTone)}</td>
+    <td>${cellSel(i,"designer",sec.opts.designer,pTone)}</td>
+    <td class="pd-com">${i.promo?esc(i.promo):""}</td></tr>`;
+  for(let d=new Date(start); d<=end; d.setDate(d.getDate()+1)){
+    const k = iso(d), day = new Date(d), its = byDay.get(k)||[];
+    if(its.length) rows += its.map(i=>itemRow(k,day,i)).join("");
+    else if(!filtered && dates.length) rows += `<tr class="${rowCls(k,day)} emptyday">${dateCell(k,day)}<td class="pd-topic"><span class="muted">—</span>${canWrite?` <button type="button" class="btn ghost sm" data-addday="${k}" aria-label="Добавить публикацию на ${day.getDate()} ${MONTHS[day.getMonth()]}">+</button>`:""}</td><td colspan="8"></td></tr>`;
+  }
+  for(const [k,its] of byDay){ const d=parseD(k); if(!d || d<start || d>end) rows += its.map(i=>itemRow(k,d,i)).join(""); }
+  if(!rows) return empty("Ничего не найдено","Сбросьте фильтр или измените запрос.");
+  return `<div class="tbl plan"><table><thead><tr><th>Дата</th><th>Тема</th><th>Формат</th><th>Комментарий</th><th>Ожидаемый эффект</th><th>Статус</th><th>Ответственный</th><th>Автор</th><th>Дизайнер / монтажёр</th><th>Реклама и продвижение</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+/* ---------- рендер ---------- */
+function render(){
+  renderNav(); renderTop();
+  const sec = BY[route];
+  const banner = CFG.bannerText
+    ? `<div class="banner"><span>${esc(CFG.bannerText)}</span><span class="hint">Обновлено: ${esc(snapDate())}</span></div>`
+    : `<div class="banner"><span>${READONLY?"Статичный снимок (только просмотр).":"Интерактивный режим: изменения сохраняются локально в браузере."}</span><span class="hint">Обновлено: ${esc(snapDate())}</span></div>`;
+  $("#view").innerHTML = banner + (route==="overview" ? renderOverview() : renderSection(sec));
+  if(!canCalculate() && route==="metrics"){
+    document.querySelectorAll("#view input, #view [data-scen], #view [data-seats]").forEach(control=>{ control.disabled = true; });
+  }
+  const qi = $("#q");
+  if(qi){ qi.addEventListener("input", e=>{ filter.q=e.target.value; const pos=e.target.selectionStart; render(); const n=$("#q"); n.focus(); n.setSelectionRange(pos,pos); }); }
+}
+
+/* ---------- обработчики событий (Zero-Jump для калькуляторов!) ---------- */
+$("#view").addEventListener("input", e=>{
+  const t = e.target;
+  if(!canCalculate()) return;
+  if(t.dataset.m){
+    const st = mState(), k = t.dataset.m, val = num(t.value);
+    st.params[k] = val;
+    activeScenario = "custom";
+    if(syncCalc){
+      if(k==="aov" || k==="revAov" || k==="slaAov"){ st.params.aov = val; st.params.revAov = val; st.params.slaAov = val; }
+      if(/^ch[1-4]Bud$/.test(k)){
+        st.params.mktBudget = (st.params.ch1Bud||0)+(st.params.ch2Bud||0)+(st.params.ch3Bud||0)+(st.params.ch4Bud||0);
+      }
+    }
+    document.querySelectorAll("[data-scen]").forEach(b=>b.setAttribute("aria-pressed","false"));
+    persist();
+    refreshMetricsOutputs();
+  }
+  else if(t.dataset.fact){
+    const st = mState();
+    if(t.value==="") delete st.facts[t.dataset.fact];
+    else st.facts[t.dataset.fact] = num(t.value);
+    persist();
+    refreshMetricsOutputs();
+  }
+  else if(t.dataset.period){
+    const st = mState(); st.period = t.value; persist();
+  }
+});
+
+$("#view").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.ctab){ calcTab = b.dataset.ctab; return render(); }
+  if(b.dataset.scen){ if(canCalculate()) applyScenario(b.dataset.scen); return; }
+  if(b.dataset.seats){
+    if(!canCalculate()) return;
+    const st = mState(); st.params.seats = +b.dataset.seats;
+    const el = document.getElementById("m_seats"); if(el) el.value = st.params.seats;
+    persist(); return refreshMetricsOutputs();
+  }
+  if(b.dataset.add) return openForm(b.dataset.add, null);
+  if(b.dataset.addday) return openForm("plan", null, {date:b.dataset.addday});
+  if(b.dataset.edit){ const it = items.find(i=>i.id===b.dataset.edit); return it && openForm(it.section, it); }
+  if(b.dataset.intro) return openIntro(b.dataset.intro);
+  if(b.dataset.toggle){ const id=b.dataset.toggle; open.has(id)?open.delete(id):open.add(id); return render(); }
+  if(b.dataset.filter){ filter.status=b.dataset.filter; return render(); }
+  if(b.dataset.cycle && canWrite){
+    const it = items.find(i=>i.id===b.dataset.cycle); if(!it) return;
+    const sec = BY[it.section]; const st = sec.statuses;
+    const next = st[(st.indexOf(it.status||st[0])+1)%st.length];
+    it.status = next; it.updatedAt = new Date().toISOString();
+    persist(); render(); toast(`Статус: ${next}`);
+  }
+});
+
+$("#view").addEventListener("change", e=>{
+  if(e.target.id === "group-filter"){ filter.group = e.target.value; render(); $("#group-filter")?.focus(); return; }
+  if(e.target.id === "chkSync"){
+    syncCalc = e.target.checked;
+    toast(syncCalc ? "Синхронизация чека и бюджета включена" : "Калькуляторы работают независимо");
+    return;
+  }
+  const s = e.target.closest("select[data-inline]"); if(!s || !canWrite) return;
+  const it = items.find(i=>i.id===s.dataset.inline); if(!it) return;
+  it[s.dataset.field] = s.value; it.updatedAt = new Date().toISOString();
+  persist(); render(); toast("Сохранено");
+});
+
+/* ---------- верхние кнопки управления ---------- */
+$("#btnRole").onclick = ()=>{
+  isTeam = !isTeam; canWrite = !READONLY && isTeam;
+  if(!visible(BY[route])) route = "overview";
+  render(); toast(isTeam ? "Редактирование включено" : "Режим просмотра");
+};
+$("#btnTheme").onclick = ()=>{
+  const cur = document.documentElement.getAttribute("data-theme");
+  const isDark = cur === "dark" || (!cur && matchMedia("(prefers-color-scheme:dark)").matches);
+  const next = isDark ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try{ localStorage.setItem(STORE_KEY+"_theme", next); }catch(e){}
+  toast(next==="dark" ? "Тёмная тема" : "Светлая тема");
+};
+$("#btnPrint").onclick = ()=> window.print();
+$("#btnImport").onclick = ()=> $("#importFile").click();
+$("#importFile").onchange = async (e)=>{
+  const f = e.target.files?.[0]; if(!f) return;
+  try{
+    const parsed = JSON.parse(await f.text());
+    if(!parsed || !Array.isArray(parsed.items) || !parsed.pages || typeof parsed.pages !== "object" || !parsed.items.every(i => i && /^[A-Za-z0-9_-]+$/.test(i.id || ""))){
+      toast("Ошибка: файл не похож на снимок пульта"); return;
+    }
+    STATE = upgradeState({revision:parsed.revision || parsed.config?.revision, generatedAt:parsed.generatedAt || new Date().toISOString(), items:parsed.items, pages:parsed.pages});
+    items = STATE.items; pages = STATE.pages;
+    persist(); render(); toast(`Импортировано: ${items.length} записей`);
+  }catch(err){ toast("Не удалось прочитать JSON"); }
+  e.target.value = "";
+};
+$("#btnExport").onclick = ()=>{
+  const payload = {revision:STATE.revision, generatedAt: new Date().toISOString(), config: CFG, items, pages};
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${CFG.slug || "business-pult"}-snapshot.json`;
+  a.click(); URL.revokeObjectURL(a.href);
+  toast("Снимок JSON скачан");
+};
+$("#btnReset").onclick = ()=>{
+  if(!confirm("Сбросить все локальные правки к исходному снимку проекта?")) return;
+  try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+  STATE = loadState(); items = STATE.items; pages = STATE.pages; activeScenario = "base";
+  render(); toast("Данные сброшены к исходным");
+};
+
+/* ---------- тултипы SVG ---------- */
+(function(){
+  const tip = document.createElement("div"); tip.id="vtip"; tip.hidden=true; document.body.appendChild(tip);
+  const show = (el,x,y)=>{ tip.textContent = el.dataset.tip; tip.hidden=false; const w=tip.offsetWidth; tip.style.left = Math.min(innerWidth-w-10, Math.max(8, x+14))+"px"; tip.style.top = Math.max(8, y+14)+"px"; };
+  document.addEventListener("mousemove", e=>{ const el=e.target.closest?.("[data-tip]"); if(el) show(el,e.clientX,e.clientY); else tip.hidden=true; });
+  document.addEventListener("focusin", e=>{ const el=e.target.closest?.("[data-tip]"); if(el){ const r=el.getBoundingClientRect(); show(el,r.left+r.width/2,r.top); } else tip.hidden=true; });
+})();
+
+/* ---------- модалки CRUD ---------- */
+const SECT_EXTRA = {passport:{key:"passport",label:"Паспорт проекта",fields:["title","body"],titleL:"Поле",bodyL:"Значение",add:"Строка паспорта"}};
+const secOf = k => BY[k] || SECT_EXTRA[k];
+
+function openForm(key, it, preset){
+  const sec = secOf(key); const f = $("#form");
+  const v = it || {status: sec.statuses?.[0], ...(preset||{})};
+  const groups = [...new Set(ofSec(key).map(i=>i.group).filter(Boolean))];
+  const field = name=>{
+    const lab = name==="title"?(sec.titleL||FIELD.title): name==="body"?(sec.bodyL||FIELD.body): name==="channel"?(sec.channelL||FIELD.channel): FIELD[name];
+    const id = "f_"+name, val = esc(v[name]??"");
+    if(name==="answer") return `<div class="f wide"><label for="${id}">${sec.key==="hypotheses"?"Результат проверки":"Ответ"}</label><textarea id="${id}" name="answer" rows="4">${val}</textarea></div>`;
+    if(name==="body") return `<div class="f wide"><label for="${id}">${lab}</label><textarea id="${id}" name="body" ${sec.long?'style="min-height:240px"':""}>${val}</textarea><span class="hint">Пустая строка — новый абзац, «- » — список, «## » — подзаголовок, **жирный**, таблицы Markdown | a | b |.</span></div>`;
+    if(name==="status") return `<div class="f"><label for="${id}">${lab}</label><select id="${id}" name="status">${sec.statuses.map(s=>`<option ${s===(v.status||sec.statuses[0])?"selected":""}>${esc(s)}</option>`).join("")}</select></div>`;
+    if(name==="date") return `<div class="f"><label for="${id}">${lab}</label><input id="${id}" name="date" type="date" value="${val}"></div>`;
+    if(sec.opts?.[name]) return `<div class="f"><label for="${id}">${lab}</label><select id="${id}" name="${name}"><option value=""></option>${sec.opts[name].map(o=>`<option ${o===v[name]?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`;
+    if(name==="effect"||name==="promo"||name==="comment") return `<div class="f wide"><label for="${id}">${lab}</label><input id="${id}" name="${name}" value="${val}"></div>`;
+    if(name==="rating") return `<div class="f"><label for="${id}">${lab}</label><input id="${id}" name="rating" type="number" min="1" max="5" value="${val}"></div>`;
+    if(name==="group") return `<div class="f"><label for="${id}">${lab}</label><input id="${id}" name="group" list="groups" value="${val}"><datalist id="groups">${groups.map(g=>`<option value="${esc(g)}">`).join("")}</datalist></div>`;
+    if(name==="title") return `<div class="f wide"><label for="${id}">${lab}</label><input id="${id}" name="title" required value="${val}"></div>`;
+    return `<div class="f ${name==="link"?"wide":""}"><label for="${id}">${lab}</label><input id="${id}" name="${name}" ${name==="link"?'type="url" placeholder="https://"':""} value="${val}"></div>`;
+  };
+  f.innerHTML = `<h3>${it?"Изменить запись":esc(sec.add)} · ${esc(sec.label)}</h3>
+    <div class="fgrid">${sec.fields.map(field).join("")}</div>
+    <div class="dlg-foot">
+      ${it?`<span id="delZone"><button type="button" class="btn danger" id="delBtn">Удалить</button></span>`:""}
+      <div class="r"><button type="button" class="btn" id="cancelBtn">Отмена</button><button type="submit" class="btn primary">Сохранить</button></div>
+    </div>`;
+  f.onsubmit = ev=>{
+    ev.preventDefault();
+    const fd = new FormData(f); const data = {};
+    for(const n of sec.fields){ let x=(fd.get(n)??"").toString().trim(); if(n==="rating") x = x? Math.max(1,Math.min(5,+x)) : ""; data[n]=x; }
+    if(key==="brief" && data.answer && ["Спросить","Спросили"].includes(data.status)) data.status = "Ответ есть";
+    if(!data.title){ $("#f_title").focus(); toast("Заполните название"); return; }
+    if(it){ Object.assign(it, data, {updatedAt:new Date().toISOString()}); toast("Сохранено"); }
+    else {
+      const order = Math.max(0,...ofSec(key).map(i=>i.order||0))+10;
+      const id = `${key}-${Date.now().toString(36)}`;
+      items.push({id, section:key, order, createdAt:new Date().toISOString(), ...data});
+      toast("Добавлено");
+    }
+    persist(); render(); $("#dlg").close();
+  };
+  $("#cancelBtn").onclick = ()=>$("#dlg").close();
+  const del = $("#delBtn");
+  if(del) del.onclick = ()=>{
+    $("#delZone").innerHTML = `<span class="hint">Удалить без возврата?</span> <button type="button" class="btn danger" id="delYes">Да, удалить</button>`;
+    $("#delYes").onclick = ()=>{
+      items = items.filter(x=>x.id!==it.id);
+      persist(); render(); $("#dlg").close(); toast("Удалено");
+    };
+  };
+  $("#dlg").showModal(); setTimeout(()=>f.querySelector("input,textarea")?.focus(),30);
+}
+
+function openIntro(key){
+  const sec = secOf(key); const f=$("#form");
+  f.innerHTML = `<h3>Описание раздела · ${esc(sec.label)}</h3>
+    <div class="f wide"><label for="f_intro">Текст над списком</label><textarea id="f_intro" name="intro">${esc(pages[key]?.intro||"")}</textarea></div>
+    <div class="dlg-foot"><div class="r"><button type="button" class="btn" id="cancelBtn">Отмена</button><button type="submit" class="btn primary">Сохранить</button></div></div>`;
+  f.onsubmit = ev=>{
+    ev.preventDefault();
+    if(!pages[key]) pages[key] = {};
+    pages[key].intro = $("#f_intro").value;
+    persist(); render(); $("#dlg").close(); toast("Сохранено");
+  };
+  $("#cancelBtn").onclick = ()=>$("#dlg").close();
+  $("#dlg").showModal();
+}
+
+/* ---------- старт ---------- */
+try{ const th = localStorage.getItem(STORE_KEY+"_theme"); if(th) document.documentElement.setAttribute("data-theme", th); }catch(e){}
+drawHero();
+addEventListener("resize", ()=>{ clearTimeout(drawHero.t); drawHero.t=setTimeout(drawHero,150); });
+route = BY[(location.hash||"").slice(1)] && visible(BY[(location.hash||"").slice(1)]) ? location.hash.slice(1) : "overview";
+render();
+</script>
+</body>
+</html>
